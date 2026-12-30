@@ -1,0 +1,273 @@
+{
+  "brand": "Coding Minang",
+  "portal_url": "https://www.gadgetkinipadang.web.id/",
+  "timezone": "Asia/Jakarta",
+  "updated_at": "2026-12-30T09:20:00+07:00",
+  "layers": [
+    {
+      "id": "frontend",
+      "label": {
+        "min": "Frontend (UI)",
+        "id": "Frontend (UI)",
+        "en": "Frontend (UI)"
+      }
+    },
+    {
+      "id": "engine",
+      "label": {
+        "min": "Engine JS / Lokal",
+        "id": "Engine JS / Lokal",
+        "en": "Client JS / Local"
+      }
+    },
+    {
+      "id": "api",
+      "label": {
+        "min": "AI / API Eksternal",
+        "id": "AI / API Eksternal",
+        "en": "AI / External API"
+      }
+    },
+    {
+      "id": "cdn",
+      "label": {
+        "min": "Aset & CDN",
+        "id": "Aset & CDN",
+        "en": "Assets & CDN"
+      }
+    }
+  ],
+  "services": [
+    {
+      "id": "portal",
+      "group": "core",
+      "name": {
+        "min": "Portal Utama & 4 Pilar Filosofi",
+        "id": "Portal Utama & 4 Pilar Filosofi",
+        "en": "Main Portal & 4 Pillars of Philosophy"
+      },
+      "description": {
+        "min": "Halaman utama, navigasi, tema Marawa/Songket, jo 4 pilar filosofi Minangkabau.",
+        "id": "Halaman utama, navigasi, tema Marawa/Songket, dan 4 pilar filosofi Minangkabau.",
+        "en": "Landing page, navigation, Marawa/Songket theme, and 4 Minangkabau philosophy pillars."
+      },
+      "endpoint": "https://www.gadgetkinipadang.web.id/",
+      "probe_type": "http-no-cors",
+      "status": {
+        "frontend": "available",
+        "engine": "available",
+        "api": null,
+        "cdn": "available"
+      },
+      "uptime_90d": 99.98,
+      "components": [
+        "Hero & Marawa Pills",
+        "Alam Takambang Jadi Guru",
+        "Basamo Mangko Manjadi",
+        "Marantau Ka Nagari Urang",
+        "Adat Basandi Syarak"
+      ]
+    },
+    {
+      "id": "rumah-gadang",
+      "group": "module",
+      "name": {
+        "min": "Arsitektur Rumah Gadang Interaktif",
+        "id": "Arsitektur Rumah Gadang Interaktif",
+        "en": "Interactive Rumah Gadang Architecture"
+      },
+      "description": {
+        "min": "Diagram SVG interaktif 6 bagian Rumah Gadang lengkap jo contoh kode arsitektur.",
+        "id": "Diagram SVG interaktif 6 bagian Rumah Gadang lengkap dengan contoh kode arsitektur.",
+        "en": "Interactive SVG diagram covering 6 Rumah Gadang parts with architecture code snippets."
+      },
+      "endpoint": "https://www.gadgetkinipadang.web.id/#rumah-gadang",
+      "probe_type": "none",
+      "status": {
+        "frontend": "available",
+        "engine": "available",
+        "api": null,
+        "cdn": null
+      },
+      "uptime_90d": 100.0,
+      "components": [
+        "Gonjong (Scaling)",
+        "Tiang Tuo (Core / State)",
+        "Batu Sandi (Fault Tolerance)",
+        "Dinding Berukir (UI/UX)",
+        "Pintu & Tangga (API Gateway)",
+        "Rangkiang (Data Lake)"
+      ]
+    },
+    {
+      "id": "simbol",
+      "group": "module",
+      "name": {
+        "min": "Simbol Ranah Minang",
+        "id": "Simbol Ranah Minang",
+        "en": "Ranah Minang Coding Symbols"
+      },
+      "description": {
+        "min": "6 kartu analogi budaya Sumatera Barat dalam rekayasa parangkek lunak.",
+        "id": "6 kartu analogi budaya Sumatera Barat dalam rekayasa perangkat lunak.",
+        "en": "6 West Sumatra cultural analogy cards mapped to software engineering concepts."
+      },
+      "endpoint": "https://www.gadgetkinipadang.web.id/#simbol",
+      "probe_type": "none",
+      "status": {
+        "frontend": "available",
+        "engine": "available",
+        "api": null,
+        "cdn": null
+      },
+      "uptime_90d": 100.0,
+      "components": [
+        "Jam Gadang Bukittinggi",
+        "Jembatan Kelok Sambilan",
+        "Songket Pandai Sikek",
+        "Marandang Kode (Refactoring)",
+        "Marawa Tigo Warna",
+        "Tari Piring Minangkabau"
+      ]
+    },
+    {
+      "id": "playground",
+      "group": "module",
+      "name": {
+        "min": "Live Code Playground",
+        "id": "Live Code Playground",
+        "en": "Live Code Playground"
+      },
+      "description": {
+        "min": "Editor HTML/CSS/JS di browser jo pratinjau iframe sandbox & 4 template bawaan.",
+        "id": "Editor HTML/CSS/JS di browser dengan pratinjau iframe sandbox & 4 template bawaan.",
+        "en": "In-browser HTML/CSS/JS editor with sandboxed iframe preview and 4 built-in templates."
+      },
+      "endpoint": "https://www.gadgetkinipadang.web.id/#playground",
+      "probe_type": "none",
+      "status": {
+        "frontend": "available",
+        "engine": "available",
+        "api": null,
+        "cdn": null
+      },
+      "uptime_90d": 99.95,
+      "components": [
+        "Rumah Gadang CSS",
+        "Jam Gadang Clock",
+        "Matrix Songket",
+        "Samba Lado"
+      ]
+    },
+    {
+      "id": "i18n",
+      "group": "core",
+      "name": {
+        "min": "Multi-Bahasa & LocalStorage",
+        "id": "Multi-Bahasa & LocalStorage",
+        "en": "Multi-Language & LocalStorage"
+      },
+      "description": {
+        "min": "Peralihan bahasa Minang / Indonesia / English jo penyimpanan preferensi lokal.",
+        "id": "Peralihan bahasa Minang / Indonesia / English dan penyimpanan preferensi lokal.",
+        "en": "Minang / Indonesian / English switcher and local browser preference storage."
+      },
+      "endpoint": null,
+      "probe_type": "localstorage",
+      "status": {
+        "frontend": "available",
+        "engine": "available",
+        "api": null,
+        "cdn": null
+      },
+      "uptime_90d": 100.0,
+      "components": [
+        "coding_minang_lang (min | id | en)",
+        "coding_minang_gemini_key (opsional)"
+      ]
+    },
+    {
+      "id": "ai-pollinations",
+      "group": "ai",
+      "name": {
+        "min": "AI Uda (Live Browser Engine)",
+        "id": "AI Uda (Live Browser Engine)",
+        "en": "AI Uda (Live Browser Engine)"
+      },
+      "description": {
+        "min": "Mesin AI gratis bawaan nan mamanggia endpoint publik text.pollinations.ai.",
+        "id": "Mesin AI gratis bawaan yang memanggil endpoint publik text.pollinations.ai.",
+        "en": "Default free AI engine calling the public text.pollinations.ai endpoint."
+      },
+      "endpoint": "https://text.pollinations.ai/",
+      "probe_type": "http-no-cors",
+      "status": {
+        "frontend": "available",
+        "engine": "available",
+        "api": "available",
+        "cdn": null
+      },
+      "uptime_90d": 98.74,
+      "components": [
+        "Endpoint text.pollinations.ai",
+        "Quick Prompt Chips (4x)",
+        "Fallback Prompt Handler"
+      ]
+    },
+    {
+      "id": "ai-gemini",
+      "group": "ai",
+      "name": {
+        "min": "AI Uda (Google Gemini BYOK)",
+        "id": "AI Uda (Google Gemini BYOK)",
+        "en": "AI Uda (Google Gemini BYOK)"
+      },
+      "description": {
+        "min": "Mode opsional mamakai API Key surang (model gemini-1.5-flash di browser).",
+        "id": "Mode opsional memakai API Key sendiri (model gemini-1.5-flash di browser).",
+        "en": "Optional Bring-Your-Own-Key mode calling gemini-1.5-flash directly from the browser."
+      },
+      "endpoint": "https://generativelanguage.googleapis.com/",
+      "probe_type": "gemini-key",
+      "status": {
+        "frontend": "available",
+        "engine": "available",
+        "api": "info",
+        "cdn": null
+      },
+      "uptime_90d": 99.62,
+      "components": [
+        "Modal Konfigurasi AI Uda",
+        "Google Gemini API Endpoint",
+        "Penyimpanan Kunci Lokal"
+      ]
+    },
+    {
+      "id": "cdn-assets",
+      "group": "asset",
+      "name": {
+        "min": "Aset Eksternal (Fonts & Hero)",
+        "id": "Aset Eksternal (Fonts & Hero)",
+        "en": "External Assets (Fonts & Hero)"
+      },
+      "description": {
+        "min": "Google Fonts (Poppins, Playfair Display, Fira Code) jo gambar latar Unsplash.",
+        "id": "Google Fonts (Poppins, Playfair Display, Fira Code) dan gambar latar Unsplash.",
+        "en": "Google Fonts (Poppins, Playfair Display, Fira Code) and Unsplash hero background."
+      },
+      "endpoint": "https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=400",
+      "probe_type": "image",
+      "status": {
+        "frontend": null,
+        "engine": null,
+        "api": null,
+        "cdn": "available"
+      },
+      "uptime_90d": 99.91,
+      "components": [
+        "fonts.googleapis.com (Poppins, Playfair, Fira Code)",
+        "images.unsplash.com (Hero Header)"
+      ]
+    }
+  ]
+}

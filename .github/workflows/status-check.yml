@@ -1,0 +1,36 @@
+name: Update Coding Minang Status
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  health-check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Run health check and update status.json
+        run: node health-check.mjs --write
+
+      - name: Commit updated status.json if changed
+        run: |
+          if [ -n "$(git status --porcelain status.json)" ]; then
+            git config user.name "status-bot"
+            git config user.email "status-bot@users.noreply.github.com"
+            git add status.json
+            git commit -m "chore(status): automated health check update"
+            git push
+          else
+            echo "No status changes detected."
+          fi

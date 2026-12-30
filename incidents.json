@@ -1,0 +1,131 @@
+[
+  {
+    "id": "inc-20261228-01",
+    "severity": "info",
+    "state": "resolved",
+    "title": {
+      "min": "Pembaruan catatan kompatibilitas model Gemini BYOK",
+      "id": "Pembaruan catatan kompatibilitas model Gemini BYOK",
+      "en": "Gemini BYOK model compatibility note updated"
+    },
+    "summary": {
+      "min": "Mode BYOK AI Uda kini mamakai konfigurasi model gemini-1.5-flash; dunsanak disarankan mamastian kuota & versi model di Google AI Studio.",
+      "id": "Mode BYOK AI Uda masih merujuk pada gemini-1.5-flash; pengguna disarankan memastikan ketersediaan model & kuota di Google AI Studio.",
+      "en": "AI Uda BYOK mode currently references gemini-1.5-flash; users are encouraged to verify model availability and quota in Google AI Studio."
+    },
+    "affected_services": ["ai-gemini"],
+    "affected_layers": ["api"],
+    "started_at": "2026-12-28T10:00:00+07:00",
+    "resolved_at": "2026-12-28T10:20:00+07:00",
+    "updated_at": "2026-12-28T10:20:00+07:00",
+    "updates": [
+      {
+        "at": "2026-12-28T10:20:00+07:00",
+        "status": "resolved",
+        "message": {
+          "min": "Catatan panduan sudah ditambahkan di Status Dashboard. Mesin bawaan Pollinations tetap lanca.",
+          "id": "Catatan panduan sudah ditambahkan di Status Dashboard. Mesin bawaan Pollinations tetap berjalan normal.",
+          "en": "Guidance note added to the Status Dashboard. Default Pollinations engine remains operational."
+        }
+      },
+      {
+        "at": "2026-12-28T10:00:00+07:00",
+        "status": "maintenance",
+        "message": {
+          "min": "Sedang mameriksa konfigurasi endpoint Google Gemini dari halaman utama.",
+          "id": "Memeriksa konfigurasi endpoint Google Gemini pada halaman utama.",
+          "en": "Reviewing Google Gemini endpoint configuration from the main portal."
+        }
+      }
+    ]
+  },
+  {
+    "id": "inc-20261221-01",
+    "severity": "warning",
+    "state": "resolved",
+    "title": {
+      "min": "Latensi meningkat pado AI Uda (Pollinations)",
+      "id": "Latensi meningkat pada AI Uda (Pollinations)",
+      "en": "Elevated latency on AI Uda (Pollinations)"
+    },
+    "summary": {
+      "min": "Waktu respon endpoint text.pollinations.ai sempat labiah lambek dek trafik tinggi di sisi provider eksternal.",
+      "id": "Waktu respons endpoint text.pollinations.ai sempat melambat akibat beban tinggi pada provider eksternal.",
+      "en": "Response times from text.pollinations.ai were temporarily elevated due to upstream traffic."
+    },
+    "affected_services": ["ai-pollinations"],
+    "affected_layers": ["api"],
+    "started_at": "2026-12-21T19:15:00+07:00",
+    "resolved_at": "2026-12-21T20:05:00+07:00",
+    "updated_at": "2026-12-21T20:05:00+07:00",
+    "updates": [
+      {
+        "at": "2026-12-21T20:05:00+07:00",
+        "status": "resolved",
+        "message": {
+          "min": "Respon AI Uda lah baliak normal. Tarimo kasih ateh kasabaran dunsanak.",
+          "id": "Respons AI Uda telah kembali normal. Terima kasih atas kesabaran Anda.",
+          "en": "AI Uda response times have returned to normal. Thank you for your patience."
+        }
+      },
+      {
+        "at": "2026-12-21T19:35:00+07:00",
+        "status": "monitoring",
+        "message": {
+          "min": "Trafik mulai turun; kami mampantau stabilitas respon. Pengguna BYOK Gemini indak terdampak.",
+          "id": "Latensi mulai menurun; stabilitas respons sedang dipantau. Pengguna Gemini BYOK tidak terdampak.",
+          "en": "Latency is recovering; monitoring response stability. Gemini BYOK users are unaffected."
+        }
+      },
+      {
+        "at": "2026-12-21T19:15:00+07:00",
+        "status": "investigating",
+        "message": {
+          "min": "Laporan lambek pado balasan chat AI Uda. Arsitektur Rumah Gadang & Playground tetap lanca.",
+          "id": "Mendeteksi perlambatan balasan chat AI Uda. Arsitektur Rumah Gadang & Playground tetap normal.",
+          "en": "Investigating slow AI Uda chat responses. Rumah Gadang Architecture and Playground remain unaffected."
+        }
+      }
+    ]
+  },
+  {
+    "id": "inc-20261212-01",
+    "severity": "info",
+    "state": "resolved",
+    "title": {
+      "min": "Pemuatan lambek gambar latar hero (CDN eksternal)",
+      "id": "Pemuatan lambat gambar latar hero (CDN eksternal)",
+      "en": "Slow loading on hero background image (external CDN)"
+    },
+    "summary": {
+      "min": "Gambar latar dari images.unsplash.com sempat malambekkan status networkidle, tapi konten inti halaman tetap tabuka capek.",
+      "id": "Gambar latar dari images.unsplash.com sempat memperlambat pemuatan penuh, namun konten inti halaman tetap terbuka cepat.",
+      "en": "The Unsplash hero image briefly delayed full network idle, while core page content loaded quickly."
+    },
+    "affected_services": ["cdn-assets"],
+    "affected_layers": ["cdn"],
+    "started_at": "2026-12-12T14:10:00+07:00",
+    "resolved_at": "2026-12-12T14:40:00+07:00",
+    "updated_at": "2026-12-12T14:40:00+07:00",
+    "updates": [
+      {
+        "at": "2026-12-12T14:40:00+07:00",
+        "status": "resolved",
+        "message": {
+          "min": "Aset eksternal lah baliak responsif.",
+          "id": "Aset eksternal kembali responsif.",
+          "en": "External assets are responsive again."
+        }
+      },
+      {
+        "at": "2026-12-12T14:10:00+07:00",
+        "status": "identified",
+        "message": {
+          "min": "Kendala hanyo di CDN gambar eksternal; tampilan teks & fitur interaktif indak terganggu.",
+          "id": "Kendala terisolasi pada CDN gambar eksternal; teks & fitur interaktif tidak terganggu.",
+          "en": "Issue isolated to the external image CDN; text and interactive features remain unaffected."
+        }
+      }
+    ]
+  }
+]

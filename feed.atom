@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>Coding Minang — Status Layanan</title>
+  <subtitle>Feed pembaruan status, pemeliharaan, dan riwayat insiden https://www.gadgetkinipadang.web.id/</subtitle>
+  <link href="https://www.gadgetkinipadang.web.id/status/feed.atom" rel="self" type="application/atom+xml" />
+  <link href="https://www.gadgetkinipadang.web.id/status/" rel="alternate" type="text/html" />
+  <updated>2026-12-30T09:20:00+07:00</updated>
+  <id>https://www.gadgetkinipadang.web.id/status/</id>
+  <author>
+    <name>Coding Minang</name>
+  </author>
+
+  <entry>
+    <title>[INFO] Pembaruan catatan kompatibilitas model Gemini BYOK — Selesai</title>
+    <id>urn:coding-minang:incident:inc-20261228-01</id>
+    <updated>2026-12-28T10:20:00+07:00</updated>
+    <summary>Mode BYOK AI Uda masih merujuk pada gemini-1.5-flash; pengguna disarankan memastikan ketersediaan model &amp; kuota di Google AI Studio. Mesin bawaan Pollinations tetap berjalan normal.</summary>
+  </entry>
+
+  <entry>
+    <title>[WARNING] Latensi meningkat pada AI Uda (Pollinations) — Selesai</title>
+    <id>urn:coding-minang:incident:inc-20261221-01</id>
+    <updated>2026-12-21T20:05:00+07:00</updated>
+    <summary>Waktu respons endpoint text.pollinations.ai sempat melambat akibat beban tinggi pada provider eksternal. Respons kembali normal pada 20:05 WIB.</summary>
+  </entry>
+
+  <entry>
+    <title>[INFO] Pemuatan lambat gambar latar hero (CDN eksternal) — Selesai</title>
+    <id>urn:coding-minang:incident:inc-20261212-01</id>
+    <updated>2026-12-12T14:40:00+07:00</updated>
+    <summary>Gambar latar dari images.unsplash.com sempat memperlambat pemuatan penuh, namun konten inti halaman tetap terbuka cepat.</summary>
+  </entry>
+</feed>

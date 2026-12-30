@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://www.gadgetkinipadang.web.id/status/incidents.schema.json",
+  "title": "Coding Minang Incident History",
+  "description": "Skema JSON untuk daftar insiden aktif, pemeliharaan, dan riwayat gangguan Coding Minang.",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": [
+      "id",
+      "severity",
+      "state",
+      "title",
+      "summary",
+      "affected_services",
+      "affected_layers",
+      "started_at",
+      "updated_at",
+      "updates"
+    ],
+    "properties": {
+      "id": { "type": "string" },
+      "severity": { "enum": ["info", "warning", "outage"] },
+      "state": { "enum": ["active", "monitoring", "scheduled", "resolved"] },
+      "title": { "$ref": "#/$defs/localizedText" },
+      "summary": { "$ref": "#/$defs/localizedText" },
+      "affected_services": { "type": "array", "items": { "type": "string" } },
+      "affected_layers": { "type": "array", "items": { "type": "string" } },
+      "started_at": { "type": "string", "format": "date-time" },
+      "resolved_at": { "type": ["string", "null"], "format": "date-time" },
+      "updated_at": { "type": "string", "format": "date-time" },
+      "updates": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": ["at", "status", "message"],
+          "properties": {
+            "at": { "type": "string", "format": "date-time" },
+            "status": { "enum": ["investigating", "identified", "monitoring", "maintenance", "resolved"] },
+            "message": { "$ref": "#/$defs/localizedText" }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "localizedText": {
+      "type": "object",
+      "required": ["min", "id", "en"],
+      "properties": {
+        "min": { "type": "string" },
+        "id": { "type": "string" },
+        "en": { "type": "string" }
+      }
+    }
+  }
+}

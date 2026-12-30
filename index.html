@@ -1,0 +1,2374 @@
+<!DOCTYPE html>
+<html lang="min">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark" />
+  <title>Status Layanan — Coding Minang | Arsitektur Kode Ranah Minangkabau</title>
+  <meta name="description" content="Dasbor status layanan, modul interaktif, AI Uda, dan aset CDN untuk Coding Minang (gadgetkinipadang.web.id)." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Playfair+Display:wght@700;900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      color-scheme: dark;
+      --merah: #7b1113;
+      --merah-terang: #a8181b;
+      --emas: #d4af37;
+      --emas-terang: #f5e08e;
+      --emas-lembut: rgba(212, 175, 55, 0.14);
+      --hitam: #121212;
+      --hitam-mudo: #1a1a1a;
+      --hitam-kartu: #222222;
+      --hitam-dalam: #0d0d0d;
+      --krem: #fff8e7;
+      --teks: #f5f5f5;
+      --teks-redup: #b8b8b8;
+      --teks-tipis: #8c8c8c;
+      --border: #383838;
+      --ok: #2ecc71;
+      --ok-bg: rgba(46, 204, 113, 0.14);
+      --info: #4dabf7;
+      --info-bg: rgba(77, 171, 247, 0.14);
+      --warn: #f59f00;
+      --warn-bg: rgba(245, 159, 0, 0.15);
+      --outage: #ff5c5c;
+      --outage-bg: rgba(255, 92, 92, 0.16);
+      --radius: 14px;
+      --radius-sm: 10px;
+      --max-w: 1200px;
+      --font-serif: 'Playfair Display', Georgia, serif;
+      --font-sans: 'Poppins', system-ui, -apple-system, sans-serif;
+      --font-mono: 'Fira Code', ui-monospace, SFMono-Regular, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background:
+        radial-gradient(ellipse 900px 420px at 50% -120px, rgba(123, 17, 19, 0.34), transparent 70%),
+        var(--hitam);
+      color: var(--teks);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    a {
+      color: var(--emas-terang);
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--emas);
+      outline-offset: 2px;
+    }
+
+    /* Motifs from gadgetkinipadang.web.id */
+    .songket {
+      height: 10px;
+      background: repeating-linear-gradient(
+        45deg,
+        var(--emas) 0 14px,
+        var(--merah) 14px 28px,
+        #000 28px 42px,
+        var(--emas) 42px 47px
+      );
+    }
+    .marawa-strip {
+      height: 5px;
+      background: linear-gradient(90deg, #000 33.3%, var(--merah) 33.3% 66.6%, var(--emas) 66.6%);
+    }
+
+    /* Header */
+    .site-header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(18, 18, 18, 0.92);
+      backdrop-filter: blur(8px);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+
+    .header-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--teks);
+      text-decoration: none;
+    }
+    .brand:hover {
+      text-decoration: none;
+    }
+    .brand-logo {
+      width: 40px;
+      height: 40px;
+      flex-shrink: 0;
+    }
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+    .brand-name {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      letter-spacing: 0.6px;
+      color: var(--emas);
+      font-weight: 700;
+    }
+    .brand-name span {
+      color: #fff;
+    }
+    .brand-sub {
+      font-size: 0.72rem;
+      color: var(--teks-redup);
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .portal-link {
+      font-size: 0.82rem;
+      color: var(--krem);
+      border: 1px solid var(--border);
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--hitam-mudo);
+      transition: border-color 0.2s, color 0.2s, background 0.2s;
+    }
+    .portal-link:hover {
+      border-color: var(--emas);
+      color: var(--emas-terang);
+      text-decoration: none;
+      background: var(--hitam-kartu);
+    }
+
+    .lang-switcher {
+      display: inline-flex;
+      background: rgba(0, 0, 0, 0.75);
+      border: 1px solid var(--emas);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+    .lang-btn {
+      background: transparent;
+      color: #d7d7d7;
+      border: none;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+    }
+    .lang-btn:hover {
+      color: #fff;
+    }
+    .lang-btn.active {
+      background: var(--emas);
+      color: #000;
+    }
+
+    /* Main */
+    main {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 28px 20px 44px;
+      flex: 1;
+    }
+
+    .page-intro {
+      margin-bottom: 22px;
+    }
+    .page-intro h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.6rem, 3vw, 2.25rem);
+      color: var(--emas);
+      letter-spacing: 0.2px;
+      margin-bottom: 6px;
+    }
+    .page-intro p {
+      color: var(--teks-redup);
+      font-size: 0.9rem;
+      max-width: 820px;
+    }
+    .intro-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      margin-top: 10px;
+      font-size: 0.82rem;
+    }
+    .intro-links button {
+      background: none;
+      border: none;
+      color: var(--emas-terang);
+      cursor: pointer;
+      padding: 0;
+    }
+    .intro-links button:hover {
+      text-decoration: underline;
+    }
+
+    /* Incident Summary Card (Google Dashboard style) */
+    .summary-card {
+      background: var(--hitam-mudo);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--ok);
+      border-radius: var(--radius);
+      margin-bottom: 26px;
+      overflow: hidden;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+    .summary-card.state-info {
+      border-top-color: var(--info);
+    }
+    .summary-card.state-warning {
+      border-top-color: var(--warn);
+    }
+    .summary-card.state-outage {
+      border-top-color: var(--outage);
+    }
+
+    .summary-top {
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .summary-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 240px;
+    }
+
+    .summary-badge-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: var(--ok-bg);
+      color: var(--ok);
+      flex-shrink: 0;
+    }
+    .summary-card.state-info .summary-badge-icon {
+      background: var(--info-bg);
+      color: var(--info);
+    }
+    .summary-card.state-warning .summary-badge-icon {
+      background: var(--warn-bg);
+      color: var(--warn);
+    }
+    .summary-card.state-outage .summary-badge-icon {
+      background: var(--outage-bg);
+      color: var(--outage);
+    }
+
+    .summary-title-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .summary-title {
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: #fff;
+    }
+
+    .summary-sub {
+      font-size: 0.8rem;
+      color: var(--teks-redup);
+      font-family: var(--font-mono);
+      margin-top: 2px;
+    }
+
+    .tooltip-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
+    .tooltip-btn {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--hitam-kartu);
+      color: var(--teks-redup);
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+    .tooltip-btn:hover,
+    .tooltip-btn:focus-visible {
+      border-color: var(--emas);
+      color: var(--emas-terang);
+    }
+    .tooltip-bubble {
+      position: absolute;
+      left: 50%;
+      top: calc(100% + 8px);
+      transform: translateX(-50%);
+      width: 240px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      background: #0f0f0f;
+      border: 1px solid var(--emas);
+      color: var(--krem);
+      font-size: 0.74rem;
+      line-height: 1.45;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s ease;
+      z-index: 30;
+    }
+    .tooltip-wrap:hover .tooltip-bubble,
+    .tooltip-wrap:focus-within .tooltip-bubble {
+      opacity: 1;
+    }
+
+    .summary-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .updated-pill {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--teks-redup);
+      background: var(--hitam-dalam);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.15s, background 0.2s, border-color 0.2s;
+      white-space: nowrap;
+    }
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: wait;
+    }
+    .btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+    .btn-gold {
+      background: var(--emas);
+      color: #000;
+    }
+    .btn-gold:hover:not(:disabled) {
+      background: var(--emas-terang);
+    }
+    .btn-outline {
+      background: transparent;
+      color: var(--emas-terang);
+      border-color: var(--emas);
+    }
+    .btn-outline:hover:not(:disabled) {
+      background: var(--emas-lembut);
+    }
+    .btn-ghost {
+      background: var(--hitam-kartu);
+      color: var(--teks);
+      border-color: var(--border);
+    }
+    .btn-ghost:hover:not(:disabled) {
+      border-color: var(--emas);
+      color: var(--emas-terang);
+    }
+
+    .active-incidents-list {
+      border-top: 1px solid var(--border);
+      padding: 0 20px;
+      display: none;
+    }
+    .active-incidents-list.has-items {
+      display: block;
+    }
+    .active-incident-row {
+      padding: 14px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .active-incident-row:last-child {
+      border-bottom: none;
+    }
+    .active-incident-title {
+      font-weight: 600;
+      font-size: 0.94rem;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .active-incident-desc {
+      font-size: 0.84rem;
+      color: var(--teks-redup);
+      margin-top: 4px;
+      max-width: 780px;
+    }
+
+    .summary-footer {
+      border-top: 1px solid var(--border);
+      background: rgba(0, 0, 0, 0.25);
+      padding: 11px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 0.83rem;
+    }
+    .summary-footer button {
+      background: none;
+      border: none;
+      color: var(--emas-terang);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 500;
+    }
+    .summary-footer button:hover {
+      text-decoration: underline;
+    }
+    .source-tag {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--teks-tipis);
+    }
+
+    /* Quick KPI row */
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    @media (max-width: 820px) {
+      .kpi-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    @media (max-width: 460px) {
+      .kpi-row {
+        grid-template-columns: 1fr;
+      }
+    }
+    .kpi-card {
+      background: var(--hitam-mudo);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+    }
+    .kpi-label {
+      font-size: 0.75rem;
+      color: var(--teks-redup);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .kpi-value {
+      font-family: var(--font-mono);
+      font-size: 1.35rem;
+      font-weight: 600;
+      color: var(--emas-terang);
+      margin-top: 4px;
+    }
+    .kpi-note {
+      font-size: 0.74rem;
+      color: var(--teks-tipis);
+      margin-top: 2px;
+    }
+
+    /* Tabs */
+    .tabs-bar {
+      display: flex;
+      gap: 6px;
+      border-bottom: 1px solid var(--border);
+      overflow-x: auto;
+      padding-bottom: 0;
+      margin-bottom: 14px;
+      scrollbar-width: thin;
+    }
+    .tab-btn {
+      background: transparent;
+      border: none;
+      border-bottom: 3px solid transparent;
+      color: var(--teks-redup);
+      padding: 10px 16px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .tab-btn:hover {
+      color: #fff;
+    }
+    .tab-btn[aria-selected="true"] {
+      color: var(--emas);
+      border-bottom-color: var(--emas);
+      font-weight: 600;
+    }
+
+    .tab-desc {
+      font-size: 0.83rem;
+      color: var(--teks-redup);
+      margin-bottom: 14px;
+    }
+
+    /* Legend */
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 20px;
+      list-style: none;
+      margin-bottom: 14px;
+      font-size: 0.8rem;
+      color: var(--teks-redup);
+    }
+    .legend li {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    /* Status Icons & Chips */
+    .status-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      flex-shrink: 0;
+    }
+    .status-icon.available { color: var(--ok); }
+    .status-icon.info { color: var(--info); }
+    .status-icon.warning { color: var(--warn); }
+    .status-icon.outage { color: var(--outage); }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      border-radius: 999px;
+      padding: 2px 10px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      font-family: var(--font-mono);
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+    .chip.available { color: var(--ok); background: var(--ok-bg); border-color: rgba(46, 204, 113, 0.35); }
+    .chip.info { color: var(--info); background: var(--info-bg); border-color: rgba(77, 171, 247, 0.35); }
+    .chip.warning { color: var(--warn); background: var(--warn-bg); border-color: rgba(245, 159, 0, 0.35); }
+    .chip.outage { color: var(--outage); background: var(--outage-bg); border-color: rgba(255, 92, 92, 0.35); }
+    .chip.neutral { color: var(--teks-redup); background: rgba(255, 255, 255, 0.06); border-color: var(--border); }
+
+    /* Matrix Table (Google Dashboard style with sticky header + first col) */
+    .table-wrap {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: auto;
+      max-height: 580px;
+      background: var(--hitam-mudo);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.3);
+    }
+
+    table.status-matrix {
+      width: 100%;
+      min-width: 720px;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 0.86rem;
+    }
+    .status-matrix thead th {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      background: #161616;
+      color: var(--emas-terang);
+      font-weight: 600;
+      padding: 14px 12px;
+      border-bottom: 1px solid var(--border);
+      text-align: center;
+      white-space: nowrap;
+    }
+    .status-matrix th.col-service {
+      position: sticky;
+      left: 0;
+      z-index: 1;
+      background: var(--hitam-mudo);
+      text-align: left;
+      padding: 12px 16px;
+      min-width: 260px;
+      border-right: 1px solid var(--border);
+      font-weight: 500;
+      color: #fff;
+    }
+    .status-matrix thead th.col-service {
+      z-index: 3;
+      background: #161616;
+      color: var(--emas-terang);
+    }
+    .status-matrix td {
+      padding: 12px;
+      text-align: center;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      white-space: nowrap;
+    }
+    .status-matrix tbody th.col-service {
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    }
+    .status-matrix tbody tr:last-child th,
+    .status-matrix tbody tr:last-child td {
+      border-bottom: none;
+    }
+    .status-matrix tbody tr:hover th.col-service,
+    .status-matrix tbody tr:hover td {
+      background: var(--hitam-kartu);
+    }
+    .service-name-main {
+      display: block;
+      font-weight: 600;
+      color: #fff;
+    }
+    .service-name-sub {
+      display: block;
+      font-size: 0.74rem;
+      color: var(--teks-tipis);
+      font-family: var(--font-mono);
+      margin-top: 2px;
+    }
+    .cell-na {
+      color: #555;
+      font-family: var(--font-mono);
+    }
+    .cell-uptime {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      color: var(--ok);
+      font-size: 0.82rem;
+    }
+    .cell-uptime.warn {
+      color: var(--warn);
+    }
+
+    /* Cards Grid (for Modules, AI, Assets tabs) */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    @media (max-width: 820px) {
+      .cards-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .service-card {
+      background: var(--hitam-mudo);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--emas);
+      border-radius: var(--radius);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .service-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .service-card h3 {
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+      color: var(--emas-terang);
+    }
+    .service-card p {
+      font-size: 0.84rem;
+      color: var(--teks-redup);
+    }
+    .component-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .component-tag {
+      font-size: 0.73rem;
+      background: var(--hitam-dalam);
+      border: 1px solid var(--border);
+      color: var(--krem);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .probe-meta {
+      background: var(--hitam-dalam);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 12px;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--teks-redup);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .probe-meta strong {
+      color: #fff;
+    }
+
+    /* 60-day Uptime Bar */
+    .uptime-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .uptime-bars {
+      display: grid;
+      grid-template-columns: repeat(45, 1fr);
+      gap: 2px;
+      height: 22px;
+      align-items: end;
+    }
+    .uptime-bar {
+      height: 100%;
+      border-radius: 2px;
+      background: var(--ok);
+      opacity: 0.88;
+      transition: transform 0.15s, opacity 0.15s;
+    }
+    .uptime-bar:hover {
+      opacity: 1;
+      transform: scaleY(1.12);
+    }
+    .uptime-bar.info { background: var(--info); }
+    .uptime-bar.warning { background: var(--warn); }
+    .uptime-bar.outage { background: var(--outage); }
+    .uptime-caption {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.71rem;
+      color: var(--teks-tipis);
+      font-family: var(--font-mono);
+    }
+
+    /* Probe Notice Banner */
+    .probe-banner {
+      background: rgba(123, 17, 19, 0.22);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      border-radius: var(--radius-sm);
+      padding: 11px 14px;
+      margin-bottom: 16px;
+      font-size: 0.8rem;
+      color: var(--krem);
+      display: none;
+    }
+    .probe-banner.visible {
+      display: block;
+    }
+
+    /* Panels */
+    [role="tabpanel"][hidden] {
+      display: none;
+    }
+
+    /* Footer */
+    footer.site-footer {
+      border-top: 1px solid var(--border);
+      background: #141414;
+      padding: 26px 20px 22px;
+      margin-top: auto;
+    }
+    .footer-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      align-items: center;
+      text-align: center;
+    }
+    .footer-feeds {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px 14px;
+      font-size: 0.8rem;
+      color: var(--teks-redup);
+    }
+    .footer-feeds a,
+    .footer-feeds button {
+      background: none;
+      border: none;
+      color: var(--emas-terang);
+      cursor: pointer;
+      font-size: 0.8rem;
+      padding: 0;
+    }
+    .footer-feeds button:hover {
+      text-decoration: underline;
+    }
+    .dot-sep {
+      color: #555;
+      user-select: none;
+    }
+    .gonjong-ornamen {
+      font-size: 1.5rem;
+      letter-spacing: -4px;
+      color: var(--emas);
+      opacity: 0.65;
+      line-height: 1;
+    }
+    .footer-quote {
+      font-style: italic;
+      color: var(--krem);
+      font-size: 0.84rem;
+      max-width: 640px;
+    }
+    .footer-copy {
+      font-size: 0.76rem;
+      color: var(--teks-tipis);
+      font-family: var(--font-mono);
+    }
+
+    /* Native Dialog Modals */
+    dialog {
+      margin: auto;
+      width: min(820px, calc(100vw - 24px));
+      max-height: min(86vh, 840px);
+      background: var(--hitam-mudo);
+      color: var(--teks);
+      border: 1px solid var(--emas);
+      border-radius: 18px;
+      padding: 0;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+    }
+    dialog::backdrop {
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(4px);
+    }
+    .dialog-head {
+      padding: 18px 22px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      background: var(--hitam-mudo);
+      z-index: 2;
+    }
+    .dialog-head h2 {
+      font-family: var(--font-serif);
+      font-size: 1.3rem;
+      color: var(--emas);
+    }
+    .dialog-close {
+      background: var(--hitam-kartu);
+      border: 1px solid var(--border);
+      color: #fff;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      font-size: 1.25rem;
+      line-height: 1;
+      cursor: pointer;
+    }
+    .dialog-close:hover {
+      border-color: var(--emas);
+      color: var(--emas);
+    }
+    .dialog-body {
+      padding: 18px 22px 24px;
+      overflow-y: auto;
+      max-height: calc(86vh - 76px);
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .filter-pill {
+      background: var(--hitam-kartu);
+      color: var(--teks-redup);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 5px 13px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .filter-pill.active,
+    .filter-pill:hover {
+      background: var(--emas);
+      color: #000;
+      border-color: var(--emas);
+    }
+
+    .incident-card {
+      background: var(--hitam-dalam);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--info);
+      border-radius: var(--radius-sm);
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .incident-card.warning { border-left-color: var(--warn); }
+    .incident-card.outage { border-left-color: var(--outage); }
+    .incident-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+    .incident-card h3 {
+      font-size: 1rem;
+      color: #fff;
+    }
+    .incident-meta {
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      color: var(--teks-tipis);
+      margin-bottom: 8px;
+    }
+    .incident-timeline {
+      list-style: none;
+      margin-top: 12px;
+      padding-left: 14px;
+      border-left: 2px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .incident-timeline li {
+      font-size: 0.8rem;
+      color: var(--teks-redup);
+    }
+    .incident-timeline strong {
+      color: var(--emas-terang);
+      text-transform: uppercase;
+      font-size: 0.7rem;
+      letter-spacing: 0.5px;
+      font-family: var(--font-mono);
+    }
+
+    .json-preview {
+      background: #0a0a0a;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: #9be870;
+      overflow: auto;
+      max-height: 360px;
+      white-space: pre;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    @media (max-width: 640px) {
+      .summary-top {
+        padding: 16px;
+      }
+      .header-inner {
+        padding: 12px 16px;
+      }
+      main {
+        padding: 20px 16px 36px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="marawa-strip" aria-hidden="true"></div>
+  <div class="songket" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="https://www.gadgetkinipadang.web.id/" aria-label="Coding Minang Portal Utama">
+        <!-- Inline Rumah Gadang gonjong logo matching gadgetkinipadang.web.id -->
+        <svg class="brand-logo" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M8 52 Q26 42 22 14 Q36 38 50 42 Q64 38 78 14 Q74 42 92 52 Q66 50 50 54 Q34 50 8 52 Z" fill="#D4AF37" />
+          <path d="M26 51 Q38 40 50 18 Q62 40 74 51 Z" fill="#D4AF37" stroke="#121212" stroke-width="1.5" />
+          <rect x="24" y="52" width="52" height="34" rx="3" fill="#7B1113" stroke="#D4AF37" stroke-width="2" />
+          <rect x="43" y="64" width="14" height="22" rx="2" fill="#FFF8E7" />
+          <rect x="30" y="60" width="8" height="9" rx="1" fill="#F5E08E" opacity="0.85" />
+          <rect x="62" y="60" width="8" height="9" rx="1" fill="#F5E08E" opacity="0.85" />
+          <rect x="18" y="86" width="64" height="5" rx="2" fill="#D4AF37" />
+        </svg>
+        <div class="brand-text">
+          <span class="brand-name">CODING <span>MINANG</span></span>
+          <span class="brand-sub" data-i18n="brandSub">Status Layanan</span>
+        </div>
+      </a>
+
+      <div class="header-actions">
+        <a class="portal-link" href="https://www.gadgetkinipadang.web.id/" target="_blank" rel="noopener noreferrer" data-i18n="backPortal">← Portal Utama</a>
+        <div class="lang-switcher" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn" data-lang="min">Minang</button>
+          <button type="button" class="lang-btn" data-lang="id">Indonesia</button>
+          <button type="button" class="lang-btn" data-lang="en">English</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-intro">
+      <h1 data-i18n="pageTitle">Dasbor Status Coding Minang</h1>
+      <p data-i18n="pageDesc">
+        Pantau ketersediaan portal utama, modul Arsitektur Rumah Gadang, Simbol Ranah Minang, Live Code Playground, AI Uda, dan aset CDN untuk gadgetkinipadang.web.id.
+      </p>
+      <div class="intro-links">
+        <a href="https://www.gadgetkinipadang.web.id/#ai" target="_blank" rel="noopener noreferrer" data-i18n="linkAi">Buka AI Uda</a>
+        <a href="https://www.gadgetkinipadang.web.id/#playground" target="_blank" rel="noopener noreferrer" data-i18n="linkPlayground">Buka Playground</a>
+        <button type="button" id="openJsonBtn" data-i18n="linkJson">Lihat Feed JSON</button>
+        <button type="button" id="openSupportBtn" data-i18n="linkSupport">Laporkan Masalah</button>
+      </div>
+    </section>
+
+    <!-- Active Incidents Card -->
+    <section class="summary-card" id="summaryCard" aria-live="polite">
+      <div class="summary-top">
+        <div class="summary-left">
+          <div class="summary-badge-icon" id="summaryIcon" aria-hidden="true"></div>
+          <div>
+            <div class="summary-title-row">
+              <span class="summary-title" id="summaryTitle">Indak ado insiden</span>
+              <span class="tooltip-wrap">
+                <button type="button" class="tooltip-btn" aria-describedby="summaryTooltip" aria-label="Penjelasan kartu insiden">?</button>
+                <span class="tooltip-bubble" role="tooltip" id="summaryTooltip" data-i18n="tooltipText">
+                  Bagian ini menampilkan insiden aktif dan gangguan yang sedang dipantau pada Coding Minang.
+                </span>
+              </span>
+            </div>
+            <div class="summary-sub" id="summarySub">AI Live Bakarajo · 8/8 layanan terpantau</div>
+          </div>
+        </div>
+
+        <div class="summary-controls">
+          <span class="updated-pill" id="lastUpdatedText">Update: —</span>
+          <button type="button" class="btn btn-gold" id="probeBtn" data-i18n="probeBtn">⚡ Uji Koneksi Live</button>
+          <button type="button" class="btn btn-ghost" id="refreshBtn" data-i18n="refreshBtn">↻ Segarkan</button>
+        </div>
+      </div>
+
+      <div class="active-incidents-list" id="activeIncidentsList"></div>
+
+      <div class="summary-footer">
+        <button type="button" id="openHistoryBtn">
+          <span aria-hidden="true">→</span>
+          <span data-i18n="viewHistory">Lihat riwayat insiden &amp; catatan pemeliharaan</span>
+        </button>
+        <span class="source-tag" id="dataSourceTag">source: embedded</span>
+      </div>
+    </section>
+
+    <!-- Live Probe Feedback Banner -->
+    <div class="probe-banner" id="probeBanner" role="status" aria-live="polite"></div>
+
+    <!-- Quick KPIs -->
+    <section class="kpi-row" aria-label="Ringkasan metrik layanan">
+      <article class="kpi-card">
+        <div class="kpi-label" data-i18n="kpiServices">Total Layanan</div>
+        <div class="kpi-value" id="kpiTotal">—</div>
+        <div class="kpi-note" data-i18n="kpiServicesNote">Portal, Modul, AI &amp; CDN</div>
+      </article>
+      <article class="kpi-card">
+        <div class="kpi-label" data-i18n="kpiOperational">Normal / Aktif</div>
+        <div class="kpi-value" id="kpiOk">—</div>
+        <div class="kpi-note" id="kpiOkNote">—</div>
+      </article>
+      <article class="kpi-card">
+        <div class="kpi-label" data-i18n="kpiUptime">Rata-rata Uptime 90h</div>
+        <div class="kpi-value" id="kpiUptime">—</div>
+        <div class="kpi-note">Asia/Jakarta (WIB)</div>
+      </article>
+      <article class="kpi-card">
+        <div class="kpi-label" data-i18n="kpiGemini">Kunci Gemini Lokal</div>
+        <div class="kpi-value" id="kpiGemini">—</div>
+        <div class="kpi-note" data-i18n="kpiGeminiNote">localStorage browser ini</div>
+      </article>
+    </section>
+
+    <!-- Tabs -->
+    <div class="tabs-bar" role="tablist" aria-label="Kategori status layanan">
+      <button type="button" class="tab-btn" role="tab" id="tab-overview" aria-controls="panel-overview" aria-selected="true" data-i18n="tabOverview">Overview</button>
+      <button type="button" class="tab-btn" role="tab" id="tab-modules" aria-controls="panel-modules" aria-selected="false" data-i18n="tabModules">Modul Interaktif</button>
+      <button type="button" class="tab-btn" role="tab" id="tab-ai" aria-controls="panel-ai" aria-selected="false" data-i18n="tabAi">AI Uda &amp; API</button>
+      <button type="button" class="tab-btn" role="tab" id="tab-assets" aria-controls="panel-assets" aria-selected="false" data-i18n="tabAssets">Aset &amp; CDN</button>
+    </div>
+
+    <!-- Legend -->
+    <ul class="legend" aria-label="Legenda status">
+      <li><span class="status-icon available" data-icon="available"></span><span data-i18n="stAvailable">Lanca &amp; Aman</span></li>
+      <li><span class="status-icon info" data-icon="info"></span><span data-i18n="stInfo">Pambaritahuan / Info</span></li>
+      <li><span class="status-icon warning" data-icon="warning"></span><span data-i18n="stWarning">Lambek / Sabagian</span></li>
+      <li><span class="status-icon outage" data-icon="outage"></span><span data-i18n="stOutage">Gangguan / Putuih</span></li>
+    </ul>
+
+    <!-- Panel 1: Overview Matrix -->
+    <section role="tabpanel" id="panel-overview" aria-labelledby="tab-overview">
+      <p class="tab-desc" data-i18n="descOverview">
+        Matriks status berdasarkan komponen layanan dan layer sistem (menggantikan pembagian benua pada Google Status Dashboard).
+      </p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Matriks status layanan Coding Minang">
+        <table class="status-matrix">
+          <thead id="matrixHead"></thead>
+          <tbody id="matrixBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Panel 2: Interactive Modules -->
+    <section role="tabpanel" id="panel-modules" aria-labelledby="tab-modules" hidden>
+      <p class="tab-desc" data-i18n="descModules">
+        Rincian modul utama yang berjalan di browser beserta riwayat uptime 45 hari terakhir (simulasi awal — perbarui lewat status.json).
+      </p>
+      <div class="cards-grid" id="modulesGrid"></div>
+    </section>
+
+    <!-- Panel 3: AI Uda & API -->
+    <section role="tabpanel" id="panel-ai" aria-labelledby="tab-ai" hidden>
+      <p class="tab-desc" data-i18n="descAi">
+        Status provider eksternal yang menopang fitur AI Uda. Gunakan tombol "Uji Koneksi Live" di atas untuk mengukur respons dari browser Anda.
+      </p>
+      <div class="cards-grid" id="aiGrid"></div>
+    </section>
+
+    <!-- Panel 4: Assets & CDN -->
+    <section role="tabpanel" id="panel-assets" aria-labelledby="tab-assets" hidden>
+      <p class="tab-desc" data-i18n="descAssets">
+        Status dependensi eksternal (Google Fonts, Unsplash hero background) serta penyimpanan lokal browser yang dipakai halaman utama.
+      </p>
+      <div class="cards-grid" id="assetsGrid"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-feeds">
+        <button type="button" id="footerHistoryBtn" data-i18n="footerHistory">Riwayat Insiden</button>
+        <span class="dot-sep" aria-hidden="true">•</span>
+        <a href="feed.atom" target="_blank" rel="noopener noreferrer">RSS / Atom Feed</a>
+        <span class="dot-sep" aria-hidden="true">•</span>
+        <a href="status.json" target="_blank" rel="noopener noreferrer">status.json</a>
+        <span class="dot-sep" aria-hidden="true">•</span>
+        <a href="status.schema.json" target="_blank" rel="noopener noreferrer">Schema</a>
+        <span class="dot-sep" aria-hidden="true">•</span>
+        <a href="incidents.json" target="_blank" rel="noopener noreferrer">incidents.json</a>
+        <span class="dot-sep" aria-hidden="true">•</span>
+        <a href="incidents.schema.json" target="_blank" rel="noopener noreferrer">Schema</a>
+        <span class="dot-sep" aria-hidden="true">•</span>
+        <button type="button" id="footerSupportBtn" data-i18n="linkSupport">Laporkan Masalah</button>
+      </div>
+      <div class="gonjong-ornamen" aria-hidden="true">∧∧∧∧∧</div>
+      <p class="footer-quote" data-i18n="footerQuote">"Di mano bumi dipijak, di sinan langik dijunjuang, di sinan pulo kode dipantau."</p>
+      <p class="footer-copy" id="footerCopy">© 2026 Coding Minang — All times in WIB (Asia/Jakarta)</p>
+    </div>
+  </footer>
+
+  <div class="marawa-strip" aria-hidden="true"></div>
+  <div class="songket" aria-hidden="true"></div>
+
+  <!-- Modal: Incident History -->
+  <dialog id="historyDialog" aria-labelledby="historyDialogTitle">
+    <div class="dialog-head">
+      <h2 id="historyDialogTitle" data-i18n="historyTitle">Riwayat Insiden &amp; Pemeliharaan</h2>
+      <button type="button" class="dialog-close" data-close-dialog="historyDialog" aria-label="Tutup">&times;</button>
+    </div>
+    <div class="dialog-body">
+      <div class="filter-pills" id="historyFilters">
+        <button type="button" class="filter-pill active" data-filter="all" data-i18n="filterAll">Semua</button>
+        <button type="button" class="filter-pill" data-filter="active" data-i18n="filterActive">Aktif</button>
+        <button type="button" class="filter-pill" data-filter="info" data-i18n="filterInfo">Info / Maintenance</button>
+        <button type="button" class="filter-pill" data-filter="resolved" data-i18n="filterResolved">Selesai</button>
+      </div>
+      <div id="historyList"></div>
+    </div>
+  </dialog>
+
+  <!-- Modal: JSON Feed Preview -->
+  <dialog id="jsonDialog" aria-labelledby="jsonDialogTitle">
+    <div class="dialog-head">
+      <h2 id="jsonDialogTitle">JSON Status &amp; Incidents Feed</h2>
+      <button type="button" class="dialog-close" data-close-dialog="jsonDialog" aria-label="Tutup">&times;</button>
+    </div>
+    <div class="dialog-body">
+      <div class="filter-pills">
+        <button type="button" class="filter-pill active" data-json-tab="status">status.json</button>
+        <button type="button" class="filter-pill" data-json-tab="incidents">incidents.json</button>
+        <button type="button" class="btn btn-outline" id="copyJsonBtn" data-i18n="copyJson">Salin JSON</button>
+      </div>
+      <pre class="json-preview" id="jsonPreview"></pre>
+    </div>
+  </dialog>
+
+  <!-- Modal: Support / Report Issue -->
+  <dialog id="supportDialog" aria-labelledby="supportDialogTitle">
+    <div class="dialog-head">
+      <h2 id="supportDialogTitle" data-i18n="supportTitle">Laporkan Masalah &amp; Kontak</h2>
+      <button type="button" class="dialog-close" data-close-dialog="supportDialog" aria-label="Tutup">&times;</button>
+    </div>
+    <div class="dialog-body">
+      <p style="color: var(--teks-redup); font-size: 0.88rem; margin-bottom: 14px;" data-i18n="supportBody">
+        Halaman utama gadgetkinipadang.web.id saat ini belum mencantumkan kanal kontak eksternal. Tambahkan email, WhatsApp, atau GitHub Issues Anda pada file index.html bagian modal ini.
+      </p>
+      <div class="probe-meta" style="margin-bottom: 12px;">
+        <span>Portal Utama: <strong>https://www.gadgetkinipadang.web.id/</strong></span>
+        <a href="https://www.gadgetkinipadang.web.id/" target="_blank" rel="noopener noreferrer">Buka ↗</a>
+      </div>
+      <div class="probe-meta" style="margin-bottom: 12px;">
+        <span>Email / Support (Placeholder): <strong>support@gadgetkinipadang.web.id</strong></span>
+      </div>
+      <div class="probe-meta">
+        <span>GitHub Issues: <strong>github.com/mebiseptino/coding-minang-status/issues</strong></span>
+        <a href="https://github.com/mebiseptino/coding-minang-status/issues" target="_blank" rel="noopener noreferrer">Buka ↗</a>
+      </div>
+      <p style="color: var(--teks-tipis); font-size: 0.78rem; margin-top: 14px;" data-i18n="supportHint">
+        Tips: Sertakan nama layanan (mis. AI Uda / Playground), waktu kejadian (WIB), dan browser yang dipakai saat melapor.
+      </p>
+    </div>
+  </dialog>
+
+  <script>
+    // Embedded fallback so index.html works seamlessly via file:// or static hosting.
+    // When hosted over HTTP/HTTPS, status.json and incidents.json override these automatically.
+    const FALLBACK_STATUS = {
+      brand: "Coding Minang",
+      portal_url: "https://www.gadgetkinipadang.web.id/",
+      timezone: "Asia/Jakarta",
+      updated_at: "2026-12-30T09:20:00+07:00",
+      layers: [
+        { id: "frontend", label: { min: "Frontend (UI)", id: "Frontend (UI)", en: "Frontend (UI)" } },
+        { id: "engine", label: { min: "Engine JS / Lokal", id: "Engine JS / Lokal", en: "Client JS / Local" } },
+        { id: "api", label: { min: "AI / API Eksternal", id: "AI / API Eksternal", en: "AI / External API" } },
+        { id: "cdn", label: { min: "Aset & CDN", id: "Aset & CDN", en: "Assets & CDN" } }
+      ],
+      services: [
+        {
+          id: "portal",
+          group: "core",
+          name: {
+            min: "Portal Utama & 4 Pilar Filosofi",
+            id: "Portal Utama & 4 Pilar Filosofi",
+            en: "Main Portal & 4 Pillars of Philosophy"
+          },
+          description: {
+            min: "Halaman utama, navigasi, tema Marawa/Songket, jo 4 pilar filosofi Minangkabau.",
+            id: "Halaman utama, navigasi, tema Marawa/Songket, dan 4 pilar filosofi Minangkabau.",
+            en: "Landing page, navigation, Marawa/Songket theme, and 4 Minangkabau philosophy pillars."
+          },
+          endpoint: "https://www.gadgetkinipadang.web.id/",
+          probe_type: "http-no-cors",
+          status: { frontend: "available", engine: "available", api: null, cdn: "available" },
+          uptime_90d: 99.98,
+          components: ["Hero & Marawa Pills", "Alam Takambang Jadi Guru", "Basamo Mangko Manjadi", "Marantau Ka Nagari Urang", "Adat Basandi Syarak"]
+        },
+        {
+          id: "rumah-gadang",
+          group: "module",
+          name: {
+            min: "Arsitektur Rumah Gadang Interaktif",
+            id: "Arsitektur Rumah Gadang Interaktif",
+            en: "Interactive Rumah Gadang Architecture"
+          },
+          description: {
+            min: "Diagram SVG interaktif 6 bagian Rumah Gadang lengkap jo contoh kode arsitektur.",
+            id: "Diagram SVG interaktif 6 bagian Rumah Gadang lengkap dengan contoh kode arsitektur.",
+            en: "Interactive SVG diagram covering 6 Rumah Gadang parts with architecture code snippets."
+          },
+          endpoint: "https://www.gadgetkinipadang.web.id/#rumah-gadang",
+          probe_type: "none",
+          status: { frontend: "available", engine: "available", api: null, cdn: null },
+          uptime_90d: 100.0,
+          components: ["Gonjong (Scaling)", "Tiang Tuo (Core / State)", "Batu Sandi (Fault Tolerance)", "Dinding Berukir (UI/UX)", "Pintu & Tangga (API Gateway)", "Rangkiang (Data Lake)"]
+        },
+        {
+          id: "simbol",
+          group: "module",
+          name: {
+            min: "Simbol Ranah Minang",
+            id: "Simbol Ranah Minang",
+            en: "Ranah Minang Coding Symbols"
+          },
+          description: {
+            min: "6 kartu analogi budaya Sumatera Barat dalam rekayasa parangkek lunak.",
+            id: "6 kartu analogi budaya Sumatera Barat dalam rekayasa perangkat lunak.",
+            en: "6 West Sumatra cultural analogy cards mapped to software engineering concepts."
+          },
+          endpoint: "https://www.gadgetkinipadang.web.id/#simbol",
+          probe_type: "none",
+          status: { frontend: "available", engine: "available", api: null, cdn: null },
+          uptime_90d: 100.0,
+          components: ["Jam Gadang Bukittinggi", "Jembatan Kelok Sambilan", "Songket Pandai Sikek", "Marandang Kode (Refactoring)", "Marawa Tigo Warna", "Tari Piring Minangkabau"]
+        },
+        {
+          id: "playground",
+          group: "module",
+          name: {
+            min: "Live Code Playground",
+            id: "Live Code Playground",
+            en: "Live Code Playground"
+          },
+          description: {
+            min: "Editor HTML/CSS/JS di browser jo pratinjau iframe sandbox & 4 template bawaan.",
+            id: "Editor HTML/CSS/JS di browser dengan pratinjau iframe sandbox & 4 template bawaan.",
+            en: "In-browser HTML/CSS/JS editor with sandboxed iframe preview and 4 built-in templates."
+          },
+          endpoint: "https://www.gadgetkinipadang.web.id/#playground",
+          probe_type: "none",
+          status: { frontend: "available", engine: "available", api: null, cdn: null },
+          uptime_90d: 99.95,
+          components: ["Rumah Gadang CSS", "Jam Gadang Clock", "Matrix Songket", "Samba Lado"]
+        },
+        {
+          id: "i18n",
+          group: "core",
+          name: {
+            min: "Multi-Bahasa & LocalStorage",
+            id: "Multi-Bahasa & LocalStorage",
+            en: "Multi-Language & LocalStorage"
+          },
+          description: {
+            min: "Peralihan bahasa Minang / Indonesia / English jo penyimpanan preferensi lokal.",
+            id: "Peralihan bahasa Minang / Indonesia / English dan penyimpanan preferensi lokal.",
+            en: "Minang / Indonesian / English switcher and local browser preference storage."
+          },
+          endpoint: null,
+          probe_type: "localstorage",
+          status: { frontend: "available", engine: "available", api: null, cdn: null },
+          uptime_90d: 100.0,
+          components: ["coding_minang_lang (min | id | en)", "coding_minang_gemini_key (opsional)"]
+        },
+        {
+          id: "ai-pollinations",
+          group: "ai",
+          name: {
+            min: "AI Uda (Live Browser Engine)",
+            id: "AI Uda (Live Browser Engine)",
+            en: "AI Uda (Live Browser Engine)"
+          },
+          description: {
+            min: "Mesin AI gratis bawaan nan mamanggia endpoint publik text.pollinations.ai.",
+            id: "Mesin AI gratis bawaan yang memanggil endpoint publik text.pollinations.ai.",
+            en: "Default free AI engine calling the public text.pollinations.ai endpoint."
+          },
+          endpoint: "https://text.pollinations.ai/",
+          probe_type: "http-no-cors",
+          status: { frontend: "available", engine: "available", api: "available", cdn: null },
+          uptime_90d: 98.74,
+          components: ["Endpoint text.pollinations.ai", "Quick Prompt Chips (4x)", "Fallback Prompt Handler"]
+        },
+        {
+          id: "ai-gemini",
+          group: "ai",
+          name: {
+            min: "AI Uda (Google Gemini BYOK)",
+            id: "AI Uda (Google Gemini BYOK)",
+            en: "AI Uda (Google Gemini BYOK)"
+          },
+          description: {
+            min: "Mode opsional mamakai API Key surang (model gemini-1.5-flash di browser).",
+            id: "Mode opsional memakai API Key sendiri (model gemini-1.5-flash di browser).",
+            en: "Optional Bring-Your-Own-Key mode calling gemini-1.5-flash directly from the browser."
+          },
+          endpoint: "https://generativelanguage.googleapis.com/",
+          probe_type: "gemini-key",
+          status: { frontend: "available", engine: "available", api: "info", cdn: null },
+          uptime_90d: 99.62,
+          components: ["Modal Konfigurasi AI Uda", "Google Gemini API Endpoint", "Penyimpanan Kunci Lokal"]
+        },
+        {
+          id: "cdn-assets",
+          group: "asset",
+          name: {
+            min: "Aset Eksternal (Fonts & Hero)",
+            id: "Aset Eksternal (Fonts & Hero)",
+            en: "External Assets (Fonts & Hero)"
+          },
+          description: {
+            min: "Google Fonts (Poppins, Playfair Display, Fira Code) jo gambar latar Unsplash.",
+            id: "Google Fonts (Poppins, Playfair Display, Fira Code) dan gambar latar Unsplash.",
+            en: "Google Fonts (Poppins, Playfair Display, Fira Code) and Unsplash hero background."
+          },
+          endpoint: "https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=400",
+          probe_type: "image",
+          status: { frontend: null, engine: null, api: null, cdn: "available" },
+          uptime_90d: 99.91,
+          components: ["fonts.googleapis.com (Poppins, Playfair, Fira Code)", "images.unsplash.com (Hero Header)"]
+        }
+      ]
+    };
+
+    const FALLBACK_INCIDENTS = [
+      {
+        id: "inc-20261228-01",
+        severity: "info",
+        state: "resolved",
+        title: {
+          min: "Pembaruan catatan kompatibilitas model Gemini BYOK",
+          id: "Pembaruan catatan kompatibilitas model Gemini BYOK",
+          en: "Gemini BYOK model compatibility note updated"
+        },
+        summary: {
+          min: "Mode BYOK AI Uda kini mamakai konfigurasi model gemini-1.5-flash; dunsanak disarankan mamastian kuota & versi model di Google AI Studio.",
+          id: "Mode BYOK AI Uda masih merujuk pada gemini-1.5-flash; pengguna disarankan memastikan ketersediaan model & kuota di Google AI Studio.",
+          en: "AI Uda BYOK mode currently references gemini-1.5-flash; users are encouraged to verify model availability and quota in Google AI Studio."
+        },
+        affected_services: ["ai-gemini"],
+        affected_layers: ["api"],
+        started_at: "2026-12-28T10:00:00+07:00",
+        resolved_at: "2026-12-28T10:20:00+07:00",
+        updated_at: "2026-12-28T10:20:00+07:00",
+        updates: [
+          {
+            at: "2026-12-28T10:20:00+07:00",
+            status: "resolved",
+            message: {
+              min: "Catatan panduan sudah ditambahkan di Status Dashboard. Mesin bawaan Pollinations tetap lanca.",
+              id: "Catatan panduan sudah ditambahkan di Status Dashboard. Mesin bawaan Pollinations tetap berjalan normal.",
+              en: "Guidance note added to the Status Dashboard. Default Pollinations engine remains operational."
+            }
+          },
+          {
+            at: "2026-12-28T10:00:00+07:00",
+            status: "maintenance",
+            message: {
+              min: "Sedang mameriksa konfigurasi endpoint Google Gemini dari halaman utama.",
+              id: "Memeriksa konfigurasi endpoint Google Gemini pada halaman utama.",
+              en: "Reviewing Google Gemini endpoint configuration from the main portal."
+            }
+          }
+        ]
+      },
+      {
+        id: "inc-20261221-01",
+        severity: "warning",
+        state: "resolved",
+        title: {
+          min: "Latensi meningkat pado AI Uda (Pollinations)",
+          id: "Latensi meningkat pada AI Uda (Pollinations)",
+          en: "Elevated latency on AI Uda (Pollinations)"
+        },
+        summary: {
+          min: "Waktu respon endpoint text.pollinations.ai sempat labiah lambek dek trafik tinggi di sisi provider eksternal.",
+          id: "Waktu respons endpoint text.pollinations.ai sempat melambat akibat beban tinggi pada provider eksternal.",
+          en: "Response times from text.pollinations.ai were temporarily elevated due to upstream traffic."
+        },
+        affected_services: ["ai-pollinations"],
+        affected_layers: ["api"],
+        started_at: "2026-12-21T19:15:00+07:00",
+        resolved_at: "2026-12-21T20:05:00+07:00",
+        updated_at: "2026-12-21T20:05:00+07:00",
+        updates: [
+          {
+            at: "2026-12-21T20:05:00+07:00",
+            status: "resolved",
+            message: {
+              min: "Respon AI Uda lah baliak normal. Tarimo kasih ateh kasabaran dunsanak.",
+              id: "Respons AI Uda telah kembali normal. Terima kasih atas kesabaran Anda.",
+              en: "AI Uda response times have returned to normal. Thank you for your patience."
+            }
+          },
+          {
+            at: "2026-12-21T19:35:00+07:00",
+            status: "monitoring",
+            message: {
+              min: "Trafik mulai turun; kami mampantau stabilitas respon. Pengguna BYOK Gemini indak terdampak.",
+              id: "Latensi mulai menurun; stabilitas respons sedang dipantau. Pengguna Gemini BYOK tidak terdampak.",
+              en: "Latency is recovering; monitoring response stability. Gemini BYOK users are unaffected."
+            }
+          },
+          {
+            at: "2026-12-21T19:15:00+07:00",
+            status: "investigating",
+            message: {
+              min: "Laporan lambek pado balasan chat AI Uda. Arsitektur Rumah Gadang & Playground tetap lanca.",
+              id: "Mendeteksi perlambatan balasan chat AI Uda. Arsitektur Rumah Gadang & Playground tetap normal.",
+              en: "Investigating slow AI Uda chat responses. Rumah Gadang Architecture and Playground remain unaffected."
+            }
+          }
+        ]
+      },
+      {
+        id: "inc-20261212-01",
+        severity: "info",
+        state: "resolved",
+        title: {
+          min: "Pemuatan lambek gambar latar hero (CDN eksternal)",
+          id: "Pemuatan lambat gambar latar hero (CDN eksternal)",
+          en: "Slow loading on hero background image (external CDN)"
+        },
+        summary: {
+          min: "Gambar latar dari images.unsplash.com sempat malambekkan status networkidle, tapi konten inti halaman tetap tabuka capek.",
+          id: "Gambar latar dari images.unsplash.com sempat memperlambat pemuatan penuh, namun konten inti halaman tetap terbuka cepat.",
+          en: "The Unsplash hero image briefly delayed full network idle, while core page content loaded quickly."
+        },
+        affected_services: ["cdn-assets"],
+        affected_layers: ["cdn"],
+        started_at: "2026-12-12T14:10:00+07:00",
+        resolved_at: "2026-12-12T14:40:00+07:00",
+        updated_at: "2026-12-12T14:40:00+07:00",
+        updates: [
+          {
+            at: "2026-12-12T14:40:00+07:00",
+            status: "resolved",
+            message: {
+              min: "Aset eksternal lah baliak responsif.",
+              id: "Aset eksternal kembali responsif.",
+              en: "External assets are responsive again."
+            }
+          },
+          {
+            at: "2026-12-12T14:10:00+07:00",
+            status: "identified",
+            message: {
+              min: "Kendala hanyo di CDN gambar eksternal; tampilan teks & fitur interaktif indak terganggu.",
+              id: "Kendala terisolasi pada CDN gambar eksternal; teks & fitur interaktif tidak terganggu.",
+              en: "Issue isolated to the external image CDN; text and interactive features remain unaffected."
+            }
+          }
+        ]
+      }
+    ];
+
+    const I18N = {
+      min: {
+        brandSub: "Status Layanan",
+        backPortal: "← Portal Utama",
+        pageTitle: "Dasbor Status Coding Minang",
+        pageDesc: "Pantau ketersediaan portal utama, modul Arsitektur Rumah Gadang, Simbol Ranah Minang, Live Code Playground, AI Uda, jo aset CDN untuk gadgetkinipadang.web.id.",
+        linkAi: "Buka AI Uda",
+        linkPlayground: "Buka Playground",
+        linkJson: "Caliak Feed JSON",
+        linkSupport: "Laporkan Masalah",
+        tooltipText: "Bagian ko manampilkan insiden aktif jo gangguan nan sadang dipantau pado Coding Minang.",
+        probeBtn: "⚡ Uji Koneksi Live",
+        probeRunning: "Memeriksa...",
+        refreshBtn: "↻ Segarkan",
+        viewHistory: "Caliak riwayat insiden & catatan pemeliharaan",
+        noIncidents: "Indak ado insiden",
+        hasActiveIncidents: "{n} insiden aktif",
+        aiLiveBadge: "AI Live Bakarajo",
+        kpiServices: "Total Layanan",
+        kpiServicesNote: "Portal, Modul, AI & CDN",
+        kpiOperational: "Lanca / Aman",
+        kpiOperationalNote: "{n} layanan pakai info opsional",
+        kpiUptime: "Rato-rato Uptime 90h",
+        kpiGemini: "Kunci Gemini Lokal",
+        kpiGeminiNote: "localStorage browser ko",
+        keyConfigured: "Tersimpan",
+        keyEmpty: "Default",
+        tabOverview: "Overview",
+        tabModules: "Modul Interaktif",
+        tabAi: "AI Uda & API",
+        tabAssets: "Aset & CDN",
+        stAvailable: "Lanca & Aman",
+        stInfo: "Pambaritahuan / Info",
+        stWarning: "Lambek / Sabagian",
+        stOutage: "Gangguan / Putuih",
+        descOverview: "Matriks status berdasarkan layanan jo layer sistem (adaptasi dari format Google Status Dashboard).",
+        descModules: "Rincian modul utama nan bajalan di browser sarato grafik uptime 45 hari terakhir.",
+        descAi: "Status provider eksternal untuk AI Uda. Tekan 'Uji Koneksi Live' untuak maukur latensi dari browser dunsanak.",
+        descAssets: "Status dependensi eksternal (Google Fonts, Unsplash hero) sarato penyimpanan lokal browser.",
+        colService: "Layanan / Modul",
+        colUptime: "Uptime 90h",
+        footerHistory: "Riwayat Insiden",
+        footerQuote: '"Di mano bumi dipijak, di sinan langik dijunjuang, di sinan pulo kode dipantau."',
+        historyTitle: "Riwayat Insiden & Pemeliharaan",
+        filterAll: "Semua",
+        filterActive: "Aktif",
+        filterInfo: "Info / Maintenance",
+        filterResolved: "Selesai",
+        copyJson: "Salin JSON",
+        copiedJson: "Tersalin ✓",
+        supportTitle: "Laporkan Masalah & Kontak",
+        supportBody: "Halaman utama gadgetkinipadang.web.id saat ko alun mancantumkan kontak eksternal. Tambahkan email, WhatsApp, atau GitHub Issues dunsanak pado modal ko.",
+        supportHint: "Tips: Sertakan namo layanan (mis. AI Uda / Playground), waktu kejadian (WIB), jo browser nan dipakai.",
+        emptyHistory: "Indak ado catatan insiden pado filter ko.",
+        probeSummary: "Uji live selesai: {ok}/{total} target terjangkau dari browser dunsanak."
+      },
+      id: {
+        brandSub: "Status Layanan",
+        backPortal: "← Portal Utama",
+        pageTitle: "Dasbor Status Coding Minang",
+        pageDesc: "Pantau ketersediaan portal utama, modul Arsitektur Rumah Gadang, Simbol Ranah Minang, Live Code Playground, AI Uda, dan aset CDN untuk gadgetkinipadang.web.id.",
+        linkAi: "Buka AI Uda",
+        linkPlayground: "Buka Playground",
+        linkJson: "Lihat Feed JSON",
+        linkSupport: "Laporkan Masalah",
+        tooltipText: "Bagian ini menampilkan insiden aktif dan gangguan yang sedang dipantau pada Coding Minang.",
+        probeBtn: "⚡ Uji Koneksi Live",
+        probeRunning: "Memeriksa...",
+        refreshBtn: "↻ Segarkan",
+        viewHistory: "Lihat riwayat insiden & catatan pemeliharaan",
+        noIncidents: "Tidak ada insiden",
+        hasActiveIncidents: "{n} insiden aktif",
+        aiLiveBadge: "Beroperasi Normal",
+        kpiServices: "Total Layanan",
+        kpiServicesNote: "Portal, Modul, AI & CDN",
+        kpiOperational: "Normal / Aktif",
+        kpiOperationalNote: "{n} layanan memiliki catatan info",
+        kpiUptime: "Rata-rata Uptime 90h",
+        kpiGemini: "Kunci Gemini Lokal",
+        kpiGeminiNote: "localStorage browser ini",
+        keyConfigured: "Tersimpan",
+        keyEmpty: "Default",
+        tabOverview: "Overview",
+        tabModules: "Modul Interaktif",
+        tabAi: "AI Uda & API",
+        tabAssets: "Aset & CDN",
+        stAvailable: "Beroperasi Normal",
+        stInfo: "Informasi / Maintenance",
+        stWarning: "Terdegradasi / Sebagian",
+        stOutage: "Gangguan Total",
+        descOverview: "Matriks status berdasarkan layanan dan layer sistem (adaptasi dari format Google Status Dashboard).",
+        descModules: "Rincian modul utama yang berjalan di browser beserta grafik uptime 45 hari terakhir.",
+        descAi: "Status provider eksternal untuk AI Uda. Tekan 'Uji Koneksi Live' untuk mengukur latensi dari browser Anda.",
+        descAssets: "Status dependensi eksternal (Google Fonts, Unsplash hero) serta penyimpanan lokal browser.",
+        colService: "Layanan / Modul",
+        colUptime: "Uptime 90h",
+        footerHistory: "Riwayat Insiden",
+        footerQuote: '"Di mana bumi dipijak, di situ langit dijunjung, di situ pula kode dipantau."',
+        historyTitle: "Riwayat Insiden & Pemeliharaan",
+        filterAll: "Semua",
+        filterActive: "Aktif",
+        filterInfo: "Info / Maintenance",
+        filterResolved: "Selesai",
+        copyJson: "Salin JSON",
+        copiedJson: "Tersalin ✓",
+        supportTitle: "Laporkan Masalah & Kontak",
+        supportBody: "Halaman utama gadgetkinipadang.web.id saat ini belum mencantumkan kontak eksternal. Tambahkan email, WhatsApp, atau GitHub Issues Anda pada modal ini.",
+        supportHint: "Tips: Sertakan nama layanan (mis. AI Uda / Playground), waktu kejadian (WIB), dan browser yang dipakai.",
+        emptyHistory: "Tidak ada catatan insiden pada filter ini.",
+        probeSummary: "Uji live selesai: {ok}/{total} target terjangkau dari browser Anda."
+      },
+      en: {
+        brandSub: "Service Status",
+        backPortal: "← Main Portal",
+        pageTitle: "Coding Minang Status Dashboard",
+        pageDesc: "Monitor availability for the main portal, Rumah Gadang Architecture module, Ranah Minang Symbols, Live Code Playground, AI Uda, and CDN assets for gadgetkinipadang.web.id.",
+        linkAi: "Open AI Uda",
+        linkPlayground: "Open Playground",
+        linkJson: "View JSON Feeds",
+        linkSupport: "Report Issue",
+        tooltipText: "This section shows active incidents and ongoing monitoring updates for Coding Minang.",
+        probeBtn: "⚡ Run Live Check",
+        probeRunning: "Checking...",
+        refreshBtn: "↻ Refresh",
+        viewHistory: "View incident history & maintenance notes",
+        noIncidents: "No incidents",
+        hasActiveIncidents: "{n} active incident(s)",
+        aiLiveBadge: "All Systems Operational",
+        kpiServices: "Total Services",
+        kpiServicesNote: "Portal, Modules, AI & CDN",
+        kpiOperational: "Operational",
+        kpiOperationalNote: "{n} service(s) with info note",
+        kpiUptime: "Avg 90d Uptime",
+        kpiGemini: "Local Gemini Key",
+        kpiGeminiNote: "this browser's localStorage",
+        keyConfigured: "Configured",
+        keyEmpty: "Default",
+        tabOverview: "Overview",
+        tabModules: "Interactive Modules",
+        tabAi: "AI Uda & API",
+        tabAssets: "Assets & CDN",
+        stAvailable: "Operational",
+        stInfo: "Service Info",
+        stWarning: "Degraded",
+        stOutage: "Outage",
+        descOverview: "Status matrix by service and system layer (adapted from the Google Status Dashboard layout).",
+        descModules: "Detailed breakdown of browser modules with a 45-day uptime bar.",
+        descAi: "Upstream AI provider health for AI Uda. Click 'Run Live Check' to measure reachability from your browser.",
+        descAssets: "External asset dependencies (Google Fonts, Unsplash hero) and browser storage checks.",
+        colService: "Service / Module",
+        colUptime: "90d Uptime",
+        footerHistory: "Incident History",
+        footerQuote: '"Wherever the earth is trod, the sky is upheld, and the code is monitored."',
+        historyTitle: "Incident History & Maintenance",
+        filterAll: "All",
+        filterActive: "Active",
+        filterInfo: "Info / Maintenance",
+        filterResolved: "Resolved",
+        copyJson: "Copy JSON",
+        copiedJson: "Copied ✓",
+        supportTitle: "Report an Issue & Contact",
+        supportBody: "The main gadgetkinipadang.web.id page currently lists no external contact links. Update this modal with your email, WhatsApp, or GitHub Issues link.",
+        supportHint: "Tip: Include the affected service (e.g., AI Uda / Playground), timestamp (WIB), and browser details.",
+        emptyHistory: "No incidents match this filter.",
+        probeSummary: "Live check complete: {ok}/{total} targets reachable from your browser."
+      }
+    };
+
+    const STATUS_SVG = {
+      available: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm-1.2 14.2-4-4 1.4-1.4 2.6 2.6 5.6-5.6 1.4 1.4-7 7Z" fill="currentColor"/></svg>',
+      info: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm1 15h-2v-6h2v6Zm0-8h-2V7h2v2Z" fill="currentColor"/></svg>',
+      warning: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M1 21h22L12 2 1 21Zm12-3h-2v-2h2v2Zm0-4h-2v-4h2v4Z" fill="currentColor"/></svg>',
+      outage: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm3.5 12.1-1.4 1.4L12 13.4l-2.1 2.1-1.4-1.4L10.6 12 8.5 9.9l1.4-1.4L12 10.6l2.1-2.1 1.4 1.4L13.4 12l2.1 2.1Z" fill="currentColor"/></svg>'
+    };
+
+    const state = {
+      lang: readStoredLang(),
+      statusData: structuredClone(FALLBACK_STATUS),
+      incidents: structuredClone(FALLBACK_INCIDENTS),
+      source: "embedded",
+      probeResults: {},
+      historyFilter: "all",
+      jsonTab: "status"
+    };
+
+    function readStoredLang() {
+      try {
+        const saved = localStorage.getItem("coding_minang_lang");
+        if (saved && ["min", "id", "en"].includes(saved)) return saved;
+      } catch {
+        /* ignore storage errors */
+      }
+      return "min";
+    }
+
+    function readGeminiKey() {
+      try {
+        const key = localStorage.getItem("coding_minang_gemini_key") || "";
+        return key.trim();
+      } catch {
+        return "";
+      }
+    }
+
+    function t(key) {
+      return I18N[state.lang]?.[key] ?? I18N.id[key] ?? key;
+    }
+
+    function loc(obj) {
+      if (!obj) return "";
+      if (typeof obj === "string") return obj;
+      return obj[state.lang] || obj.id || obj.en || obj.min || "";
+    }
+
+    function statusLabel(code) {
+      if (code === "available") return t("stAvailable");
+      if (code === "info") return t("stInfo");
+      if (code === "warning") return t("stWarning");
+      if (code === "outage") return t("stOutage");
+      return "—";
+    }
+
+    function formatWib(iso) {
+      try {
+        const d = new Date(iso);
+        const locale = state.lang === "en" ? "en-GB" : "id-ID";
+        const formatted = new Intl.DateTimeFormat(locale, {
+          timeZone: "Asia/Jakarta",
+          year: "numeric",
+          month: "short",
+          day: "2-digit",
+          hour: "2-digit",
+          minute: "2-digit",
+          hour12: false
+        }).format(d);
+        return `${formatted} WIB`;
+      } catch {
+        return iso;
+      }
+    }
+
+    function el(tag, props = {}, children = []) {
+      const node = document.createElement(tag);
+      for (const [k, v] of Object.entries(props)) {
+        if (v === undefined || v === null) continue;
+        if (k === "className") node.className = v;
+        else if (k === "textContent") node.textContent = v;
+        else if (k.startsWith("data-")) node.setAttribute(k, v);
+        else node.setAttribute(k, v);
+      }
+      for (const child of Array.isArray(children) ? children : [children]) {
+        if (child === null || child === undefined) continue;
+        node.appendChild(typeof child === "string" ? document.createTextNode(child) : child);
+      }
+      return node;
+    }
+
+    function makeStatusIcon(code) {
+      const span = document.createElement("span");
+      span.className = `status-icon ${code}`;
+      span.setAttribute("aria-label", statusLabel(code));
+      span.setAttribute("title", statusLabel(code));
+      span.innerHTML = STATUS_SVG[code] || "";
+      return span;
+    }
+
+    function makeChip(code, customText) {
+      const span = document.createElement("span");
+      span.className = `chip ${code}`;
+      span.textContent = customText || statusLabel(code);
+      return span;
+    }
+
+    function overallServiceState(svc) {
+      const vals = Object.values(svc.status || {}).filter(Boolean);
+      const probe = state.probeResults[svc.id];
+      if (probe?.state === "outage") return "outage";
+      if (probe?.state === "warning") return "warning";
+      if (vals.includes("outage")) return "outage";
+      if (vals.includes("warning")) return "warning";
+      if (vals.includes("info")) return "info";
+      return "available";
+    }
+
+    async function loadExternalData() {
+      if (location.protocol === "file:") {
+        state.source = "embedded (file://)";
+        renderAll();
+        return;
+      }
+      try {
+        const [stRes, inRes] = await Promise.all([
+          fetch(`status.json?t=${Date.now()}`, { cache: "no-store" }),
+          fetch(`incidents.json?t=${Date.now()}`, { cache: "no-store" })
+        ]);
+        if (stRes.ok && inRes.ok) {
+          state.statusData = await stRes.json();
+          state.incidents = await inRes.json();
+          state.source = "status.json + incidents.json";
+        } else {
+          state.source = "embedded (fallback)";
+        }
+      } catch {
+        state.source = "embedded (fallback)";
+      }
+      renderAll();
+    }
+
+    function renderStaticText() {
+      document.documentElement.lang = state.lang;
+      document.querySelectorAll("[data-i18n]").forEach((node) => {
+        node.textContent = t(node.getAttribute("data-i18n"));
+      });
+      document.querySelectorAll(".lang-btn").forEach((btn) => {
+        const active = btn.getAttribute("data-lang") === state.lang;
+        btn.classList.toggle("active", active);
+        btn.setAttribute("aria-pressed", String(active));
+      });
+      document.querySelectorAll(".legend [data-icon]").forEach((slot) => {
+        slot.innerHTML = STATUS_SVG[slot.getAttribute("data-icon")] || "";
+      });
+    }
+
+    function renderSummaryAndKpis() {
+      const services = state.statusData.services || [];
+      const activeIncidents = (state.incidents || []).filter(
+        (i) => i.state === "active" || i.state === "monitoring"
+      );
+      const card = document.getElementById("summaryCard");
+      const iconBox = document.getElementById("summaryIcon");
+      const titleEl = document.getElementById("summaryTitle");
+      const subEl = document.getElementById("summarySub");
+      const listEl = document.getElementById("activeIncidentsList");
+
+      let cardState = "available";
+      if (activeIncidents.some((i) => i.severity === "outage")) cardState = "outage";
+      else if (activeIncidents.some((i) => i.severity === "warning")) cardState = "warning";
+      else if (activeIncidents.length > 0) cardState = "info";
+
+      card.className = `summary-card state-${cardState}`;
+      iconBox.innerHTML = STATUS_SVG[cardState];
+
+      if (activeIncidents.length === 0) {
+        titleEl.textContent = t("noIncidents");
+        subEl.textContent = `${t("aiLiveBadge")} · ${services.length}/${services.length}`;
+      } else {
+        titleEl.textContent = t("hasActiveIncidents").replace("{n}", String(activeIncidents.length));
+        subEl.textContent = statusLabel(cardState);
+      }
+
+      listEl.replaceChildren();
+      if (activeIncidents.length > 0) {
+        listEl.classList.add("has-items");
+        for (const inc of activeIncidents) {
+          listEl.appendChild(
+            el("div", { className: "active-incident-row" }, [
+              el("div", {}, [
+                el("div", { className: "active-incident-title" }, [
+                  makeChip(inc.severity, inc.state.toUpperCase()),
+                  el("span", { textContent: loc(inc.title) })
+                ]),
+                el("p", { className: "active-incident-desc", textContent: loc(inc.summary) })
+              ]),
+              el("span", { className: "source-tag", textContent: formatWib(inc.updated_at) })
+            ])
+          );
+        }
+      } else {
+        listEl.classList.remove("has-items");
+      }
+
+      document.getElementById("lastUpdatedText").textContent = `Update: ${formatWib(state.statusData.updated_at)}`;
+      document.getElementById("dataSourceTag").textContent = `source: ${state.source}`;
+      document.getElementById("footerCopy").textContent =
+        `© 2026 Coding Minang — Last updated: ${formatWib(state.statusData.updated_at)}`;
+
+      // KPIs
+      const okCount = services.filter((s) => overallServiceState(s) === "available").length;
+      const infoCount = services.filter((s) => overallServiceState(s) === "info").length;
+      const avgUptime = services.length
+        ? services.reduce((acc, s) => acc + Number(s.uptime_90d || 0), 0) / services.length
+        : 100;
+      const hasGemini = Boolean(readGeminiKey());
+
+      document.getElementById("kpiTotal").textContent = String(services.length);
+      document.getElementById("kpiOk").textContent = `${okCount}/${services.length}`;
+      document.getElementById("kpiOkNote").textContent = t("kpiOperationalNote").replace("{n}", String(infoCount));
+      document.getElementById("kpiUptime").textContent = `${avgUptime.toFixed(2)}%`;
+      document.getElementById("kpiGemini").textContent = hasGemini ? t("keyConfigured") : t("keyEmpty");
+    }
+
+    function renderOverviewMatrix() {
+      const layers = state.statusData.layers || [];
+      const services = state.statusData.services || [];
+      const thead = document.getElementById("matrixHead");
+      const tbody = document.getElementById("matrixBody");
+
+      const headRow = el("tr", {}, [
+        el("th", { className: "col-service", scope: "col", textContent: t("colService") }),
+        ...layers.map((layer) => el("th", { scope: "col", textContent: loc(layer.label) })),
+        el("th", { scope: "col", textContent: t("colUptime") })
+      ]);
+      thead.replaceChildren(headRow);
+
+      const rows = services.map((svc) => {
+        const probe = state.probeResults[svc.id];
+        const subText = probe
+          ? `${svc.id} · ${probe.detail}`
+          : svc.endpoint
+            ? svc.endpoint.replace(/^https?:\/\//, "").slice(0, 40)
+            : svc.id;
+
+        const cells = layers.map((layer) => {
+          const val = svc.status?.[layer.id];
+          if (!val) return el("td", {}, el("span", { className: "cell-na", textContent: "—" }));
+          const effective = (probe && (layer.id === "api" || layer.id === "cdn" || layer.id === "engine"))
+            ? (probe.state === "outage" || probe.state === "warning" ? probe.state : val)
+            : val;
+          return el("td", {}, makeStatusIcon(effective));
+        });
+
+        const uptimeNum = Number(svc.uptime_90d || 0);
+        return el("tr", {}, [
+          el("th", { className: "col-service", scope: "row" }, [
+            el("span", { className: "service-name-main", textContent: loc(svc.name) }),
+            el("span", { className: "service-name-sub", textContent: subText })
+          ]),
+          ...cells,
+          el("td", {}, el("span", {
+            className: `cell-uptime${uptimeNum < 99.5 ? " warn" : ""}`,
+            textContent: `${uptimeNum.toFixed(2)}%`
+          }))
+        ]);
+      });
+
+      tbody.replaceChildren(...rows);
+    }
+
+    function buildUptimeBars(svc) {
+      const bars = el("div", { className: "uptime-bars", "aria-label": `Uptime ${svc.uptime_90d}%` });
+      // Deterministic visual history based on service id + recorded incidents
+      const totalBars = 45;
+      for (let i = 0; i < totalBars; i++) {
+        let cls = "";
+        if (svc.id === "ai-pollinations" && (i === 35 || i === 36)) cls = " warning";
+        if (svc.id === "ai-gemini" && i === 42) cls = " info";
+        if (svc.id === "cdn-assets" && i === 26) cls = " info";
+        if (svc.id === "playground" && i === 18) cls = " info";
+        bars.appendChild(
+          el("span", {
+            className: `uptime-bar${cls}`,
+            title: `${totalBars - i}d ago · ${cls ? cls.trim() : "operational"}`
+          })
+        );
+      }
+      return el("div", { className: "uptime-wrap" }, [
+        bars,
+        el("div", { className: "uptime-caption" }, [
+          el("span", { textContent: "45d ago" }),
+          el("span", { textContent: `${Number(svc.uptime_90d || 100).toFixed(2)}%` }),
+          el("span", { textContent: "Today" })
+        ])
+      ]);
+    }
+
+    function renderServiceCards(containerId, filterFn) {
+      const container = document.getElementById(containerId);
+      const list = (state.statusData.services || []).filter(filterFn);
+      const cards = list.map((svc) => {
+        const st = overallServiceState(svc);
+        const probe = state.probeResults[svc.id];
+        const compTags = (svc.components || []).map((c) =>
+          el("span", { className: "component-tag", textContent: c })
+        );
+        const metaRow = el("div", { className: "probe-meta" }, [
+          el("span", {}, [
+            document.createTextNode(svc.endpoint ? "Endpoint: " : "Type: "),
+            el("strong", { textContent: svc.endpoint || svc.probe_type })
+          ]),
+          el("span", {
+            textContent: probe ? probe.detail : `${Number(svc.uptime_90d || 100).toFixed(2)}% uptime`
+          })
+        ]);
+
+        return el("article", { className: "service-card" }, [
+          el("div", { className: "service-card-head" }, [
+            el("div", {}, [
+              el("h3", { textContent: loc(svc.name) }),
+              el("p", { textContent: loc(svc.description) })
+            ]),
+            makeChip(st)
+          ]),
+          el("div", { className: "component-tags" }, compTags),
+          metaRow,
+          buildUptimeBars(svc)
+        ]);
+      });
+      container.replaceChildren(...cards);
+    }
+
+    function renderHistory() {
+      const container = document.getElementById("historyList");
+      const filter = state.historyFilter;
+      const items = (state.incidents || []).filter((inc) => {
+        if (filter === "all") return true;
+        if (filter === "active") return inc.state === "active" || inc.state === "monitoring";
+        if (filter === "info") return inc.severity === "info";
+        if (filter === "resolved") return inc.state === "resolved";
+        return true;
+      });
+
+      if (items.length === 0) {
+        container.replaceChildren(
+          el("p", { style: "color: var(--teks-redup); font-size: 0.9rem;", textContent: t("emptyHistory") })
+        );
+        return;
+      }
+
+      const nodes = items.map((inc) => {
+        const timeline = el(
+          "ul",
+          { className: "incident-timeline" },
+          (inc.updates || []).map((u) =>
+            el("li", {}, [
+              el("strong", { textContent: `${u.status} · ${formatWib(u.at)}` }),
+              el("div", { textContent: loc(u.message) })
+            ])
+          )
+        );
+        return el("article", { className: `incident-card ${inc.severity}` }, [
+          el("div", { className: "incident-card-head" }, [
+            el("h3", { textContent: loc(inc.title) }),
+            makeChip(inc.severity, `${inc.severity.toUpperCase()} · ${inc.state}`)
+          ]),
+          el("div", {
+            className: "incident-meta",
+            textContent: `${inc.id} · ${inc.affected_services.join(", ")} · ${formatWib(inc.started_at)}`
+          }),
+          el("p", { style: "font-size: 0.85rem; color: var(--teks-redup);", textContent: loc(inc.summary) }),
+          timeline
+        ]);
+      });
+      container.replaceChildren(...nodes);
+    }
+
+    function renderJsonModal() {
+      const pre = document.getElementById("jsonPreview");
+      const data = state.jsonTab === "status" ? state.statusData : state.incidents;
+      pre.textContent = JSON.stringify(data, null, 2);
+    }
+
+    function renderAll() {
+      renderStaticText();
+      renderSummaryAndKpis();
+      renderOverviewMatrix();
+      renderServiceCards("modulesGrid", (s) => s.group === "module" || s.id === "portal");
+      renderServiceCards("aiGrid", (s) => s.group === "ai");
+      renderServiceCards("assetsGrid", (s) => s.group === "asset" || s.id === "i18n");
+      renderHistory();
+      renderJsonModal();
+    }
+
+    async function probeHttpNoCors(url, timeoutMs = 8000) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), timeoutMs);
+      const start = performance.now();
+      try {
+        await fetch(url, { mode: "no-cors", cache: "no-store", signal: controller.signal });
+        const ms = Math.round(performance.now() - start);
+        return { state: ms > 3000 ? "warning" : "available", detail: `reachable · ${ms} ms` };
+      } catch (err) {
+        const msg = err?.name === "AbortError" ? `timeout >${timeoutMs}ms` : "unreachable";
+        return { state: "outage", detail: msg };
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
+    function probeImage(url, timeoutMs = 8000) {
+      return new Promise((resolve) => {
+        const img = new Image();
+        const start = performance.now();
+        let done = false;
+        const finish = (res) => {
+          if (done) return;
+          done = true;
+          clearTimeout(timer);
+          resolve(res);
+        };
+        const timer = setTimeout(() => finish({ state: "warning", detail: `slow >${timeoutMs}ms` }), timeoutMs);
+        img.onload = () => {
+          const ms = Math.round(performance.now() - start);
+          finish({ state: ms > 3000 ? "warning" : "available", detail: `loaded · ${ms} ms` });
+        };
+        img.onerror = () => finish({ state: "outage", detail: "failed to load" });
+        img.src = `${url}&probe=${Date.now()}`;
+      });
+    }
+
+    async function runLiveProbes() {
+      const btn = document.getElementById("probeBtn");
+      const banner = document.getElementById("probeBanner");
+      btn.disabled = true;
+      btn.textContent = t("probeRunning");
+      banner.classList.add("visible");
+      banner.textContent = t("probeRunning");
+
+      const tasks = [];
+      for (const svc of state.statusData.services || []) {
+        if (svc.probe_type === "http-no-cors" && svc.endpoint) {
+          tasks.push(probeHttpNoCors(svc.endpoint).then((res) => ({ id: svc.id, res })));
+        } else if (svc.probe_type === "image" && svc.endpoint) {
+          tasks.push(probeImage(svc.endpoint).then((res) => ({ id: svc.id, res })));
+        } else if (svc.probe_type === "localstorage") {
+          try {
+            const k = "__cm_status_probe__";
+            localStorage.setItem(k, "1");
+            localStorage.removeItem(k);
+            state.probeResults[svc.id] = { state: "available", detail: "localStorage OK" };
+          } catch {
+            state.probeResults[svc.id] = { state: "warning", detail: "storage blocked" };
+          }
+        } else if (svc.probe_type === "gemini-key") {
+          const key = readGeminiKey();
+          state.probeResults[svc.id] = key
+            ? { state: key.startsWith("AIza") ? "available" : "warning", detail: key.startsWith("AIza") ? "key format OK" : "check key format" }
+            : { state: "info", detail: "BYOK not set (using Pollinations)" };
+        }
+      }
+
+      const settled = await Promise.all(tasks);
+      for (const item of settled) {
+        state.probeResults[item.id] = item.res;
+      }
+
+      const probed = Object.values(state.probeResults);
+      const ok = probed.filter((r) => r.state === "available" || r.state === "info").length;
+      banner.textContent = t("probeSummary")
+        .replace("{ok}", String(ok))
+        .replace("{total}", String(probed.length));
+
+      btn.disabled = false;
+      btn.textContent = t("probeBtn");
+      renderAll();
+    }
+
+    function setupTabs() {
+      const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
+      const activate = (tab) => {
+        for (const tBtn of tabs) {
+          const selected = tBtn === tab;
+          tBtn.setAttribute("aria-selected", String(selected));
+          const panel = document.getElementById(tBtn.getAttribute("aria-controls"));
+          if (panel) panel.hidden = !selected;
+        }
+      };
+      tabs.forEach((tab, idx) => {
+        tab.addEventListener("click", () => activate(tab));
+        tab.addEventListener("keydown", (e) => {
+          if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+            e.preventDefault();
+            const next = e.key === "ArrowRight" ? (idx + 1) % tabs.length : (idx - 1 + tabs.length) % tabs.length;
+            tabs[next].focus();
+            activate(tabs[next]);
+          }
+        });
+      });
+    }
+
+    function setupDialogs() {
+      document.querySelectorAll("dialog").forEach((dlg) => {
+        // Light-dismiss when clicking backdrop (ignore keyboard-triggered clicks)
+        dlg.addEventListener("click", (e) => {
+          if (e.target !== dlg) return;
+          const rect = dlg.getBoundingClientRect();
+          const inside =
+            e.clientX >= rect.left &&
+            e.clientX <= rect.right &&
+            e.clientY >= rect.top &&
+            e.clientY <= rect.bottom;
+          if (!inside) dlg.close();
+        });
+      });
+      document.querySelectorAll("[data-close-dialog]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.getElementById(btn.getAttribute("data-close-dialog"))?.close();
+        });
+      });
+
+      const openHistory = () => {
+        renderHistory();
+        document.getElementById("historyDialog").showModal();
+      };
+      document.getElementById("openHistoryBtn").addEventListener("click", openHistory);
+      document.getElementById("footerHistoryBtn").addEventListener("click", openHistory);
+
+      document.getElementById("openJsonBtn").addEventListener("click", () => {
+        renderJsonModal();
+        document.getElementById("jsonDialog").showModal();
+      });
+
+      const openSupport = () => document.getElementById("supportDialog").showModal();
+      document.getElementById("openSupportBtn").addEventListener("click", openSupport);
+      document.getElementById("footerSupportBtn").addEventListener("click", openSupport);
+
+      document.querySelectorAll("#historyFilters .filter-pill").forEach((pill) => {
+        pill.addEventListener("click", () => {
+          state.historyFilter = pill.getAttribute("data-filter");
+          document.querySelectorAll("#historyFilters .filter-pill").forEach((p) => p.classList.toggle("active", p === pill));
+          renderHistory();
+        });
+      });
+
+      document.querySelectorAll("[data-json-tab]").forEach((pill) => {
+        pill.addEventListener("click", () => {
+          state.jsonTab = pill.getAttribute("data-json-tab");
+          document.querySelectorAll("[data-json-tab]").forEach((p) => p.classList.toggle("active", p === pill));
+          renderJsonModal();
+        });
+      });
+
+      document.getElementById("copyJsonBtn").addEventListener("click", async () => {
+        const btn = document.getElementById("copyJsonBtn");
+        const content = document.getElementById("jsonPreview").textContent || "";
+        try {
+          await navigator.clipboard.writeText(content);
+          btn.textContent = t("copiedJson");
+          setTimeout(() => (btn.textContent = t("copyJson")), 1600);
+        } catch {
+          btn.textContent = "Manual copy";
+          setTimeout(() => (btn.textContent = t("copyJson")), 1600);
+        }
+      });
+    }
+
+    function setupControls() {
+      document.querySelectorAll(".lang-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.lang = btn.getAttribute("data-lang");
+          try {
+            localStorage.setItem("coding_minang_lang", state.lang);
+          } catch {
+            /* ignore */
+          }
+          renderAll();
+        });
+      });
+      document.getElementById("probeBtn").addEventListener("click", runLiveProbes);
+      document.getElementById("refreshBtn").addEventListener("click", () => loadExternalData());
+    }
+
+    setupTabs();
+    setupDialogs();
+    setupControls();
+    loadExternalData();
+  </script>
+</body>
+</html>
