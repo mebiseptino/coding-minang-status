@@ -2,7 +2,7 @@
   "brand": "Coding Minang",
   "portal_url": "https://www.gadgetkinipadang.web.id/",
   "timezone": "Asia/Jakarta",
-  "updated_at": "2026-12-30T09:20:00+07:00",
+  "updated_at": "2026-12-30T10:49:36.680Z",
   "layers": [
     {
       "id": "frontend",
@@ -89,7 +89,7 @@
         "api": null,
         "cdn": null
       },
-      "uptime_90d": 100.0,
+      "uptime_90d": 100,
       "components": [
         "Gonjong (Scaling)",
         "Tiang Tuo (Core / State)",
@@ -120,7 +120,7 @@
         "api": null,
         "cdn": null
       },
-      "uptime_90d": 100.0,
+      "uptime_90d": 100,
       "components": [
         "Jam Gadang Bukittinggi",
         "Jembatan Kelok Sambilan",
@@ -180,7 +180,7 @@
         "api": null,
         "cdn": null
       },
-      "uptime_90d": 100.0,
+      "uptime_90d": 100,
       "components": [
         "coding_minang_lang (min | id | en)",
         "coding_minang_gemini_key (opsional)"
